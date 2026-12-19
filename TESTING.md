@@ -49,9 +49,11 @@ The last room is room 3. Its ballots closed at 09:10 UTC while our server was no
 
 What an explorer cannot show, [practice.mjs](scripts/trial/practice.mjs) checks: a ballot without Zama's proof and somebody else's ballot are refused, a flipped answer is refused, Zama refuses to decrypt a ballot or the tally for anybody, and nobody gets out while the room is locked. It sends transactions and needs keys in `.env`.
 
-The practice room at the top of the table was played through the website in headless Chrome with a practice wallet, with the real server and its nine bots. After the last changes to the site we played another one, [room 5](https://testnet.bscscan.com/tx/0x188fe160e4467c209826d43d2238a55e8a353262d543a6597260c94ff0f7ea17), at phone width, from the first tap until everybody had taken everything out. The other wallets in all rooms are ours too.
+The practice room at the top of the table was played through the website in headless Chrome with a practice wallet, with the real server and its nine bots. Once the site was public we played another one there, [room 8](https://testnet.bscscan.com/tx/0xe44ebddfa648e357a59cd45574b1f7108da8cd060a6677676079ac2c2e9260f1), at phone width, from the first tap until everybody had taken everything out. The other wallets in all rooms are ours too.
 
-Notices: turned on through a room page in Chrome, then one test notice sent with the keys of the server. Google's push service took it and it arrived in the browser.
+A second browser followed room 8 with notices on. Our server sent one when the room was locked and one when the lock ended, and Chrome showed both.
+
+Large downloads: with the first download of Zama's key and of the encryption program stopped halfway on purpose, the page started both again after 8 seconds and the ballot was sealed and sent.
 
 ## Not tested
 
