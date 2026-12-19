@@ -34,11 +34,20 @@ What a locked room does not prove, what can go wrong, and what is missing before
 
 The nine others in a practice room are wallets of ours, and the pages say so. They draw their ballots by lot, and each says lock about 7 times in 10. The tokens and the test BNB in the kit are ours too, and there are daily limits. Practice rooms are left out of the lists of rooms and of the record of a token. They are shown to a wallet that was in one.
 
+## Misuse
+
+- **Seven wallets can decide for ten.** No wallet can bring more than a tenth of a full room, but one person can have several. With seven they hold 70% of the ballots and can lock the three others for up to 8 days: one day of window and seven of lock. Meanwhile they can sell from another wallet.
+- **What helps.** The room page shows every member, how much each brought and how much of the supply is outside. After the room is full everybody has an hour to leave. A room with a creator's seat does not start without the creator's tokens.
+- **What does not help.** The contract cannot tell that wallets belong together, and nobody sees how they voted.
+- **What to do.** Look at who is in the room before the last call ends. If you do not know the others, bring only what you can leave alone for the whole time.
+- **A locked room as advertising.** Somebody can lock their own ten wallets and point to it. The page says what it proves, and that is only that these tokens stay.
+
 ## Needed before mainnet
 
 1. An audit of the contract by somebody else.
 2. The official OpenFour contracts instead of our fork. The Core is a constructor argument of the contract that reads tokens.
-3. Zama's settings for BSC mainnet. The package has them, we have not run there.
-4. More than one service that posts answers.
-5. Our own access to a BSC node. The pages and the server use free public ones.
-6. Something against one person with ten wallets, or at least a hint, for example when wallets got their tokens from the same place.
+3. More templates. We only take the plain one, and that is 1,223 of the 67,320 tokens in Four.meme's public list of templates (read on 2026-12-19), about 1.8%. Every other template has to be checked first: can somebody block an address, change a balance, or stop transfers?
+4. Zama's settings for BSC mainnet. The package has them, we have not run there.
+5. More than one service that posts answers.
+6. Our own access to a BSC node. The pages and the server use free public ones.
+7. Something against one person with ten wallets, or at least a hint, for example when wallets got their tokens from the same place.

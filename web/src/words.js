@@ -60,7 +60,7 @@ export function atLength(room, status, now) {
     case 'Counting': return { line: 'Ballots are closed. One answer is being opened.', text: `Did ${two} say lock? Zama's network opens this one yes or no, and nothing else. It usually takes less than a minute.`, clock: null };
     case 'Locked': return { line: 'Yes. Nobody moves.', text: `Ballots for ${two} said lock. So everybody in this room is locked for ${lock}, also those who said no. Nobody knows who that was.`, clock: { label: 'The lock ends in', at: unlockAt(room), calm: true } };
     case 'Unlocked': return { line: 'The lock was kept to its end.', text: `For ${lock} no token left this room. Everybody can take everything out, whenever they like.`, clock: null };
-    case 'NotEnough': return { line: 'No. Nobody is locked.', text: 'Ballots for fewer than two thirds of the tokens said lock. Everybody takes everything back, and nobody learns who wanted what.', clock: null };
+    case 'NotEnough': return { line: 'No. Nobody is locked.', text: 'Ballots for fewer than two thirds of the tokens said lock. Everybody takes everything back, and no ballot is ever opened.', clock: null };
     case 'NotFull': return { line: 'The room did not fill in time.', text: 'Nothing was asked and nobody was locked. Everybody can take everything back.', clock: null };
     default: return { line: 'No answer came in time.', text: 'Nobody posted the answer in time, so nobody is locked. Everybody can take everything back.', clock: null };
   }

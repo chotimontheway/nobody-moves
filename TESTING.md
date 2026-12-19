@@ -53,7 +53,7 @@ The practice room at the top of the table was played through the website in head
 
 A second browser followed room 8 with notices on. Our server sent one when the room was locked and one when the lock ended, and Chrome showed both.
 
-Large downloads: with the first download of Zama's key and of the encryption program stopped halfway on purpose, the page started both again after 8 seconds and the ballot was sealed and sent.
+Large downloads: with the first download of Zama's key and of the encryption program stopped halfway on purpose, the page started both again by itself after about 10 seconds, the ballot was sealed and sent, and the room was played to its end. With the same code in our earlier project we also tried a line of 800 kbit/s: each file was asked for once, and encrypting was ready after about two minutes. When the file never arrives, the page says so and offers to try again.
 
 ## Not tested
 

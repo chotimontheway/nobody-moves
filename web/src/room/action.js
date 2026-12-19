@@ -253,7 +253,7 @@ ${status === 'Locked' ? `<p>You can take your tokens out from ${timeHere(unlockA
         for (let rest = await unsettled(room.id); rest > AT_ONCE; rest -= AT_ONCE) await send('settle').work(tell);
         await close.work(tell);
       } },
-      { text: 'Ask Zama for the one answer', async work() { answer = await (await zama()).publicAnswer(await handle()); } },
+      { text: 'Ask Zama for the one answer', sent: true, async work() { answer = await (await zama()).publicAnswer(await handle()); } },
       txStep({ text: 'Post it with the signatures', call: () => ({ ...contract, functionName: 'postAnswer', args: [...args, answer.enough, answer.proof] }) }),
     ], 'The answer is posted.', ({ room: next }) => next.answer !== 0);
   }

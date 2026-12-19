@@ -51,7 +51,7 @@ export const isRejected = (error) =>
 
 /**
  * @param {unknown} error
- * @param {{sent?: boolean}} context sent: a transaction of this step is already on its way
+ * @param {{sent?: boolean}} context sent: a transaction of this step, or the one it waits for, is already on its way
  * @returns {{title: string, text: string, kind: string}} plain text
  */
 export function explain(error, { sent = false } = {}) {
@@ -71,7 +71,7 @@ export function explain(error, { sent = false } = {}) {
     return { title: 'Not enough test BNB for the fee.', text: 'Nothing was sent. Test BNB is free.', kind: 'gas' };
   }
   if (find(error, (e) => ZAMA_DOWN.includes(e.code))) {
-    return { title: "Zama's service is not answering.", text: 'Nothing was sent and your tokens have not moved. Try again in a minute. Leaving a room works without Zama.', kind: 'zama' };
+    return { title: "Zama's service is not answering.", text: sent ? 'The ballots are closed and only the answer is late. Try again in a minute.' : 'Your tokens have not moved. Try again in a minute.', kind: 'zama' };
   }
   if (find(error, (e) => e.name === 'WaitForTransactionReceiptTimeoutError')) {
     return { title: 'Your transaction is not in a block yet.', text: 'It was sent. Try again to wait longer, or speed it up in your wallet.', kind: 'chain' };

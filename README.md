@@ -4,13 +4,21 @@ Holders of a token often wait for each other. Each would hold if the others did,
 
 In Nobody Moves they walk into a room. Each brings tokens, in public, and a sealed ballot: lock, or no.
 If ballots for two thirds of the tokens say lock, **everybody** in the room is locked until the same moment. If not, everybody takes everything back.
-Only that one yes or no is ever opened. Nobody learns who wanted what, or how close it was.
+Only that one yes or no is ever opened. No ballot is ever opened, and nobody learns how close it was.
 
 The ballots are encrypted with [Zama's FHEVM](https://docs.zama.org). The tokens are launched with [OpenFour](https://github.com/four-meme-community/openfour-docs), the open launchpad contracts of Four.meme.
 
-**Try it: [nobodymoves.moonshiftlabs.xyz](https://nobodymoves.moonshiftlabs.xyz)**, or go straight to [a practice room](https://nobodymoves.moonshiftlabs.xyz/practice). It takes about ten minutes and needs no wallet.
+**Try it: [nobodymoves.moonshiftlabs.xyz](https://nobodymoves.moonshiftlabs.xyz)**, or go straight to [a practice room](https://nobodymoves.moonshiftlabs.xyz/practice). It takes about ten minutes and needs no wallet. Two that are over: [one that said yes](https://nobodymoves.moonshiftlabs.xyz/r/8) and [one that said no](https://nobodymoves.moonshiftlabs.xyz/r/2).
 
 This is a testnet project on BNB Smart Chain Testnet (chain 97). The tokens have no value and the contract has not been audited.
+
+## Who it is for
+
+For people who hold a token from Four.meme and stay in mainly because they hope the others do. And for its creator, who can call them into a room and has to sit in it too, if the room asks for that.
+
+Today they can promise each other in a chat, where nobody can check it, or lock alone and hope that the others follow. And whoever says "I might sell" can start the run. A public vote has the same problem. Here the doubt stays sealed, and the promise is kept by a contract.
+
+For Four.meme it is something to do with a token after the launch. Every token that works here gets a page that shows how much of its supply is in rooms, and when each lock ends. It works with plain OpenFour tokens as they are, without a new template, a fee or a permission.
 
 More: [PRIVACY.md](PRIVACY.md), [LIMITS.md](LIMITS.md), [TESTING.md](TESTING.md)
 
@@ -78,10 +86,20 @@ With ordinary votes, the first no is seen by everybody and starts the run that t
 
 ## Where Four.meme OpenFour is used
 
-- **Which tokens count.** [OpenFourMarket.sol](contracts/src/OpenFourMarket.sol) asks the OpenFour Core about a token. Only the plain template on the Bonding V1 preset passes. Tax tokens are refused, because a tax would eat a part of every deposit. The supply, which sets the goal, and the creator, who may have a seat, come from OpenFour too.
+- **Which tokens count.** [OpenFourMarket.sol](contracts/src/OpenFourMarket.sol) asks the OpenFour Core about a token. Only the plain template on the Bonding V1 preset passes. Tax tokens are refused. Their tax is only taken from buys and sells, so it would not touch a deposit. But whoever runs OpenFour's block list can block an address, and blocking `Rooms` would trap the tokens of everybody in it. Rewards for holders would also go to `Rooms` and not to the members. The supply, which sets the goal, and the creator, who may have a seat, come from OpenFour too.
 - **Where the supply is.** Every room and token page shows how much is in rooms, how much is not sold yet in OpenFour's vault, and how much the creator and everybody else hold outside.
 - **Only tokens from our own fork work here.** `OpenFourMarket` asks one fixed Core, and on this testnet that is our copy. Tokens from the contracts of Four.meme are refused until it points at their Core. We use $HUDL here. $PLUM, the test token of our earlier project, comes from the same copy and works too: [0x0124B3eA4e325beaF0470B5592864a432964785D](https://testnet.bscscan.com/address/0x0124B3eA4e325beaF0470B5592864a432964785D).
 - **Why a fork.** Creating a token on the official OpenFour testnet contracts needs a signature from their signer. So we deployed a second set on BSC testnet with the fork kit in [openfour-docs](https://github.com/four-meme-community/openfour-docs), which points at the official implementations that are already on this chain. $HUDL was created on it and is not listed on four.meme. Source commit and addresses: [openfour-97.json](deployments/openfour-97.json).
+
+### The way to Four.meme's own tokens
+
+`OpenFourMarket` gets the Core as a constructor argument. On BNB Chain the official one is `0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3`, and it lists the Bonding V1 preset that we read as active. We checked that on 2026-12-19 by reading the chain. We have not run our reader on a mainnet token yet.
+
+The plain template is a small part of OpenFour: 1,223 of the 67,320 tokens in Four.meme's public list of templates on that day, about 1.8%. So the next milestone is to check the other templates one by one and to let in those where nobody can block `Rooms` or change a balance from outside. After that come an audit and the rest of the list in [LIMITS.md](LIMITS.md#needed-before-mainnet).
+
+## How it could be misused
+
+The worst case is one person with seven wallets. Together they bring 70% of a full room, say lock, and hold the three others for up to 8 days, while the same person sells from an eighth wallet outside. The cap of a tenth does not stop that. What helps is that the page shows how much is outside, that everybody has an hour to leave after the room is full, and that a room can ask for the creator's own tokens. [LIMITS.md](LIMITS.md#misuse) has more.
 
 ## What is new here, and what is not
 
@@ -112,7 +130,7 @@ npm run server      # the API on http://127.0.0.1:8860
 npm run dev         # the site on http://127.0.0.1:5191
 ```
 
-No key is needed to look around. Without keys the server only reads the chain: it posts no answers and opens no practice rooms. [.env.example](.env.example) lists every setting, [docs/API.md](docs/API.md) describes the API.
+No key is needed to look around. A new server first reads the whole history of the contract, which can take a while. `BSC_TESTNET_HISTORY_RPC` takes a node that still has the old blocks. Without keys the server only reads the chain: it posts no answers and opens no practice rooms. [.env.example](.env.example) lists every setting, [docs/API.md](docs/API.md) describes the API.
 
 ```sh
 npm test            # rules and server

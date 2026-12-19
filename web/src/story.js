@@ -26,7 +26,7 @@ export const BEATS = {
   ],
   yes: [{ scene: storyScene('Locked'), say: 'Yes. Everybody stays until the same moment, also those who said no.', wait: 0 }],
   no: [
-    { scene: storyScene('NotEnough'), say: 'No. Everybody takes everything back, and nobody learns who wanted what.', wait: 1600 },
-    { scene: storyScene('NotEnough', 0), say: 'No. Everybody takes everything back, and nobody learns who wanted what.', wait: 0 },
+    { scene: storyScene('NotEnough'), say: 'No. Everybody takes everything back, and no ballot is ever opened.', wait: 1600 },
+    { scene: storyScene('NotEnough', 0), say: 'No. Everybody takes everything back, and no ballot is ever opened.', wait: 0 },
   ],
 };

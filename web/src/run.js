@@ -10,7 +10,8 @@ export class Stopped extends Error {}
 
 /**
  * @param {HTMLElement} el where the lines go
- * @param {{text: string, work: (tell: (line: {note?: string, tx?: string}) => void) => Promise<void>}[]} steps
+ * @param {{text: string, work: (tell: (line: {note?: string, tx?: string}) => void) => Promise<void>, sent?: boolean}[]} steps
+ *   sent: the step only reads the result of an earlier transaction
  * @returns {Promise<void>} when all steps are done. Rejects with Stopped when the visitor gives up after a problem.
  */
 export async function run(el, steps) {
@@ -19,7 +20,7 @@ export async function run(el, steps) {
 
   let repair = async () => {};
   for (let i = 0; i < steps.length;) {
-    const { text, work } = steps[i];
+    const { text, work, sent } = steps[i];
     lines[i] = { text, state: 'now', tx: lines[i].tx };
     paint();
     announce(text);
@@ -30,7 +31,7 @@ export async function run(el, steps) {
       Object.assign(lines[i], { state: 'done', note: '' });
       i++;
     } catch (error) {
-      const problem = explain(error, { sent: Boolean(lines[i].tx) });
+      const problem = explain(error, { sent: sent || Boolean(lines[i].tx) });
       Object.assign(lines[i], { state: 'failed', note: '' });
       const choice = await askWhatNext(el, paint, problem);
       if (choice === 'stop') { el.innerHTML = ''; throw new Stopped(); }
