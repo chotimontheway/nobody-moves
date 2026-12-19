@@ -1,0 +1,74 @@
+/* The floor plan. Colours come from tokens.css, sizes from room-plan.js. */
+/* The box has the shape of the drawing before it is drawn, so nothing jumps. The limits are those of `geometry`. */
+.plan-wrap { container-type: inline-size; }
+.plan-box { aspect-ratio: 1 / 0.74; }
+@container (width < 559.5px) { .plan-box { aspect-ratio: 1 / 1.1; } }
+.plan { display: block; width: 100%; height: 100%; overflow: hidden; }
+.plan text { font-family: var(--text); fill: var(--ink); user-select: none; }
+.plan .note { font-weight: 600; }
+.plan .time { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.05em; word-spacing: -0.3em; }
+.plan .empty { fill: var(--floor); }
+.plan .filled { fill: var(--tiles); }
+.plan .lines { fill: none; stroke: var(--joint); stroke-width: 1; }
+.plan .walls { fill: none; stroke: var(--wall); }
+.plan .leaf { fill: var(--wall); transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1); }
+.plan[data-door="open"] .leaf { transform: rotate(-90deg); }
+.plan .arc { fill: none; stroke: var(--wall); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.plan:not([data-size="large"]) .arc { stroke-width: 1; stroke-dasharray: none; }
+.plan .rail { stroke: var(--joint); stroke-width: 2; fill: none; }
+.plan .span { stroke: var(--ink); stroke-width: 2; fill: none; }
+
+.plan .chair rect { fill: var(--floor); stroke: var(--wall); stroke-width: 2.5; }
+.plan:not([data-size="large"]) .chair rect { stroke-width: 1.5; }
+.plan .chair .back { fill: var(--wall); }
+.plan .chair text { text-anchor: middle; }
+
+.who { --body: var(--person-a); --head: var(--person-head); }
+.who.b { --body: var(--person-b); }
+.who.c { --body: var(--person-c); }
+.who.me { --body: var(--tape); --head: var(--tape-ink); }
+.who .body { fill: var(--body); stroke: var(--tiles); stroke-width: 1; }
+.who.me .body { stroke: var(--tape-ink); stroke-width: 2; }
+.who .arms { fill: none; stroke: var(--body); stroke-linecap: round; }
+.who .head { fill: var(--head); }
+.who .env rect { fill: var(--paper); stroke: var(--person-head); stroke-width: 1.25; }
+.who .env path { fill: none; stroke: var(--person-head); stroke-width: 1.25; }
+.who.me .env rect, .who.me .env path { stroke: var(--tape-ink); }
+.who .ring { fill: transparent; stroke: none; }
+.who[tabindex] { cursor: pointer; outline: none; }
+.who.chosen .ring { stroke: var(--ink); stroke-width: 2.5; }
+.who:focus-visible .ring { stroke: var(--focus); stroke-width: 4; }
+
+.plan .more circle { fill: var(--person-a); }
+.plan .more rect { fill: var(--paper); stroke: var(--person-head); }
+.plan .more text { text-anchor: middle; font-weight: 800; fill: var(--tape-ink); }
+
+/* Motion says what is allowed: people move while they can leave, envelopes while ballots can change, then nothing. */
+.who .sway { animation: sway 6s ease-in-out infinite paused; }
+.who .env { animation: fiddle 9s ease-in-out infinite paused; }
+[data-live][data-status="Gathering"] .sway,
+[data-live][data-status="LastCall"] .sway { animation-play-state: running; }
+[data-live][data-status="Deciding"] .env { animation-play-state: running; }
+@keyframes sway {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(1.5px, -1px) rotate(5deg); }
+  65% { transform: translate(-1.5px, 1.5px) rotate(-6deg); }
+}
+@keyframes fiddle {
+  0%, 78%, 100% { transform: rotate(0); }
+  84% { transform: rotate(-16deg); }
+  92% { transform: rotate(13deg); }
+}
+
+.tape { pointer-events: none; }
+.tape .strip { fill: var(--tape); }
+.tape .stripes { fill: var(--tape-ink); }
+.plan .tape text, .tape text { font-family: var(--text); font-weight: 900; fill: var(--tape-ink); text-anchor: middle; }
+.plan .pull { clip-path: inset(-20% 100% -20% 0); }
+.plan[data-status="Locked"] .pull { clip-path: inset(-20% 0 -20% 0); transition: clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1); }
+.plan[data-status="Locked"] .late { transition-delay: 0.45s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .who .sway, .who .env { animation: none; }
+  .plan .leaf, .plan .pull { transition: none !important; }
+}

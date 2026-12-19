@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<!--picture-->
+<title>Nobody Moves: lock together, or not at all</title>
+<meta name="description" content="Holders of one token answer in secret: lock, or no. If two thirds of the tokens say lock, everybody in the room is locked until the same moment. If not, everybody takes everything back.">
+<meta property="og:title" content="Nobody Moves: lock together, or not at all">
+<meta property="og:description" content="Holders of one token answer in secret: lock, or no. Either everybody in the room is locked until the same moment, or nobody is.">
+<link rel="stylesheet" href="/src/pages/home.css">
+</head>
+<body>
+<!--header-->
+<main id="main">
+<section class="wrap hero">
+<div class="hero-say">
+<h1>Afraid the others sell first? Lock together, or not at all.</h1>
+<p class="lead">Holders of one token bring their tokens into a room, each with a sealed ballot. If two thirds of the tokens say lock, everybody is locked until the same moment. If not, everybody takes everything back. Nobody learns who wanted what.</p>
+<div class="actions"><a class="btn" href="/practice">Try it in a practice room</a><a class="btn line" href="/open">Open a room</a></div>
+<p class="muted">Practice takes about ten minutes and needs no wallet.</p>
+<p>For plain tokens launched with OpenFour, the open launchpad contracts of Four.meme. Here they are test tokens on BNB testnet.</p>
+</div>
+<figure class="plan-wrap hero-plan">
+<div class="plan-box" id="story"></div>
+<figcaption><p id="story-say" role="status">People who hold the same token walk in and leave it here. Each brings a sealed ballot: lock, or no.</p>
+<p class="story-do"><button type="button" class="link" id="story-again" hidden>Play again</button><button type="button" class="link" id="story-other" hidden>Show the other answer</button></p></figcaption>
+</figure>
+</section>
+
+<section class="wrap" aria-labelledby="steps">
+<h2 id="steps">How it works</h2>
+<ol class="corridor">
+<li><!--step:1--><h3>Walk in</h3><p>Bring your tokens and a sealed ballot: lock, or no. Everybody sees what you bring. Nobody sees what the ballot says, and it is never opened.</p></li>
+<li><!--step:2--><h3>Last call</h3><p>When the room is full, everybody has one more hour to leave. Then the door shuts and the window begins: tokens stay, ballots can still be changed.</p></li>
+<li><!--step:3--><h3>One answer</h3><p>The ballots are added up while still sealed. Only one thing is opened: did two thirds of the tokens say lock, yes or no?</p></li>
+<li><!--step:4--><h3>All, or nobody</h3><p>Yes: everybody in the room is locked until the same moment. No: everybody takes everything back.</p></li>
+</ol>
+</section>
+
+<section class="wrap" aria-labelledby="see">
+<h2 id="see">Who can see what</h2>
+<div class="sides">
+<div><h3>Everybody can see</h3><ul class="plain"><li>who is in the room, with how many tokens, since when</li><li>that somebody sent a new ballot, but not what it says</li><li>the one answer: yes or no</li></ul></div>
+<div class="behind"><h3>Nobody can see</h3><ul class="plain"><li>what a ballot says. That includes the token's creator, us, and even the voter afterwards</li><li>how many said lock or no</li><li>how close it was</li></ul></div>
+</div>
+<p class="read">The ballots are sealed, and added up while sealed, with encryption by Zama. <a href="/how#see">The full table, with those you still have to trust</a></p>
+<p class="read">The supply of a token, the part that is not sold yet and its creator come straight from OpenFour. <a href="/t/<!--token-->">See it for our test token $HUDL</a></p>
+</section>
+
+<section class="wrap" aria-labelledby="open-now">
+<div class="title-line"><h2 id="open-now">Rooms right now</h2><a href="/rooms">All rooms</a></div>
+<div id="open-rooms" class="rooms-box" aria-busy="true"></div>
+</section>
+
+<section class="wrap" aria-labelledby="limits">
+<h2 id="limits">What it cannot do</h2>
+<ul class="limits">
+<li><b>Holders outside the room can sell.</b> Every room shows how much of the supply is outside.</li>
+<li><b>A no does not protect you.</b> If enough others say lock, you are locked with them. Only leaving in time keeps you out.</li>
+<li><b>The limit is per wallet, not per person.</b> One wallet brings at most a tenth of a full room, but one person can have several wallets.</li>
+<li><b>It promises nothing about the price.</b> It only promises that these tokens do not move.</li>
+</ul>
+</section>
+</main>
+<!--footer-->
+<script type="module" src="/src/pages/home.js"></script>
+</body>
+</html>

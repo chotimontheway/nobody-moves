@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<!--picture-->
+<title>Room: Nobody Moves</title>
+<meta name="description" content="A room of holders of one token. Everybody in it is locked together, or nobody is.">
+<meta property="og:title" content="A room on Nobody Moves">
+<meta property="og:description" content="A room of holders of one token. Everybody in it is locked together until the same moment, or nobody is.">
+<link rel="stylesheet" href="/src/room/room.css">
+</head>
+<body>
+<!--header-->
+<main id="main" class="wrap room-page">
+<noscript><p>This page needs JavaScript to read the room.</p></noscript>
+<section id="guide" class="guide" aria-label="Practice guide" hidden></section>
+<div id="problem"></div>
+<div id="room" aria-busy="true">
+<div class="room-head">
+<div><h1 id="title">Room</h1><p id="about" class="muted">Reading the room</p></div>
+<div class="actions"><button type="button" class="btn line small" id="follow" disabled>Follow</button><button type="button" class="btn line small" id="share">Copy link</button></div>
+</div>
+<div class="room-grid" id="now">
+<figure class="plan-wrap">
+<div class="plan-box" id="plan"></div>
+<figcaption id="who"></figcaption>
+</figure>
+<section class="now" aria-labelledby="line">
+<h2 id="line">One moment</h2>
+<p id="meaning"></p>
+<div id="clock"></div>
+<div id="action"></div>
+</section>
+</div>
+<section id="secrecy" class="room-part"></section>
+<section id="members" class="room-part"></section>
+<div class="room-two">
+<section id="supply"></section>
+<section id="timeline"></section>
+</div>
+</div>
+</main>
+<!--footer-->
+<script type="module" src="/src/pages/room.js"></script>
+</body>
+</html>

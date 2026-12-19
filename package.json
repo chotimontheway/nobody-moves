@@ -1,0 +1,25 @@
+{
+  "name": "nobody-moves",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build web",
+    "test": "node --test \"shared/**/*.test.js\" \"server/**/*.test.js\"",
+    "server": "node server/index.js"
+  },
+  "devDependencies": {
+    "@noble/hashes": "2.5.1",
+    "vite": "8.4.4"
+  },
+  "dependencies": {
+    "@zama-fhe/sdk": "3.9.2",
+    "viem": "2.58.14",
+    "web-push": "4.0.0"
+  }
+}

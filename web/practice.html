@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<!--picture-->
+<title>Practice: Nobody Moves</title>
+<meta name="description" content="The whole thing in about ten minutes, with nine bots and test tokens. No wallet needed.">
+<meta property="og:title" content="Practice: Nobody Moves">
+<meta property="og:description" content="The whole thing in about ten minutes, with nine bots and test tokens. No wallet needed.">
+<link rel="stylesheet" href="/src/pages/pages.css">
+</head>
+<body>
+<!--header-->
+<main id="main" class="wrap">
+<div class="practice-grid">
+<div class="practice-say">
+<h1>Try the whole thing in ten minutes.</h1>
+<p class="lead">A practice room is a real room on the testnet, only smaller and faster. Nine of our bots walk in, each with a sealed ballot drawn by lot. You are the tenth.</p>
+<div id="start"></div>
+</div>
+<figure class="plan-wrap"><div class="plan-box" id="plan"></div></figure>
+</div>
+<section class="times" aria-labelledby="times"><h2 id="times">What will happen</h2>
+<ol class="num">
+<li><b>Come in</b><span>You get test tokens, choose lock or no, and your device seals it.</span><i>up to 30 minutes, if nobody takes the place first</i></li>
+<li><b>Last call</b><span>The room is full. Everybody could still walk out.</span><i>30 seconds</i></li>
+<li><b>Window</b><span>The door is shut. Tokens stay, ballots can still change.</span><i>90 seconds</i></li>
+<li><b>Answer</b><span>Yes or no, for the whole room. No ballot is opened.</span><i>less than a minute</i></li>
+<li><b>Nobody moves</b><span>Only after a yes. After a no everybody leaves at once.</span><i>5 minutes</i></li>
+<li><b>Take out</b><span>Everything goes back to its owner.</span><i>whenever you like</i></li>
+</ol></section>
+<section aria-labelledby="ours"><h2 id="ours">What is different from a real room</h2>
+<ul class="limits">
+<li><b>Nine of the ten wallets are ours.</b> We do not keep the ballots of our bots. But somebody who runs nine wallets could, and could then sometimes work out the tenth. Vote here as if we could read your ballot.</li>
+<li><b>The bots like to say lock.</b> Each draws its ballot by lot and says lock about 7 times in 10, so that you often see a room being locked.</li>
+</ul></section>
+</main>
+<!--footer-->
+<script type="module" src="/src/pages/practice.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<!--picture-->
+<title>How it works: Nobody Moves</title>
+<meta name="description" content="The rules of a room with an example in numbers, who can see what, what can still go wrong, and how to check it yourself.">
+<meta property="og:title" content="How it works: Nobody Moves">
+<meta property="og:description" content="The rules of a room with an example in numbers, who can see what, and what can still go wrong.">
+<link rel="stylesheet" href="/src/pages/pages.css">
+</head>
+<body>
+<!--header-->
+<main id="main" class="wrap how">
+<div class="page-top"><h1>How it works</h1>
+<p class="lead read">Holders of a token often wait for each other. Each would hold if the others did, but nobody wants to be the only one, and nobody likes to admit being afraid. A room asks everybody at once, in secret, and then does the same to all.</p></div>
+
+<section aria-labelledby="rules"><h2 id="rules">The rules, with numbers</h2>
+<div class="with-plan"><div>
+<p>Take a token with a supply of 1,000,000,000 and a room with the usual terms: goal 10%, three days to gather, a window of 12 hours, a lock of 7 days.</p>
+<ol class="rules num">
+<li><h3>Gathering</h3><p>The goal is 100,000,000 tokens. The room is full at one and a half times that: <b>150,000,000</b>. One wallet brings at most a tenth of a full room: <b>15,000,000</b>. So at least ten wallets are needed. Whoever comes in sends a sealed ballot with the tokens, and can leave again at any time.</p></li>
+<li><h3>Last call</h3><p>The room is full. For one hour nobody can join, and everybody can still leave. If that takes the room below full, it gathers again, or it is over if the three days have ended.</p></li>
+<li><h3>Window</h3><p>The door is shut. For 12 hours tokens cannot leave. Everybody can still replace the ballot, as often as they like. The last one counts.</p></li>
+<li><h3>The answer</h3><p>The sealed ballots are added up, each with the weight of its tokens, without opening any. With 150,000,000 tokens in the room, a yes needs ballots for <b>100,000,000</b>, two thirds. Only this is opened: enough, or not enough.</p></li>
+<li><h3>Yes</h3><p>All 150,000,000 tokens stay for 7 days, also those of people who said no. So nobody can be singled out. After that, everybody takes everything out.</p></li>
+<li><h3>No, or no answer at all</h3><p>Everybody takes everything back at once. The same happens when the room does not fill in time, or when the answer does not arrive within 24 hours.</p></li>
+</ol></div>
+<div class="how-plan"><!--step:4--></div></div></section>
+
+<section aria-labelledby="secret"><h2 id="secret">Why the ballots are encrypted</h2>
+<p class="read">If votes were open, everybody would see the first no, and others would run. If ballots were opened later, everybody would have to come back for it, and all would be known in the end. If a server counted them, you would have to trust the server.</p>
+<p class="read">Here your device encrypts the ballot. The contract turns it into your tokens for a lock or 0 for a no, and adds up these numbers while they stay encrypted. Then it compares the sum with two thirds, still encrypted. Only that yes or no is opened, by the holders of Zama's key together. Anybody can do this step, and nobody has to come back.</p></section>
+
+<section aria-labelledby="why"><h2 id="why">Why a room must be that full</h2>
+<p class="read">People in the room know their own ballots, and one answer tells them something about the rest. Say the answer is yes. Then at most a third of the tokens said no. If wallets with almost a third compare their ballots, and all of them said no, they are certain that another large wallet said lock.</p>
+<p class="read">So the room makes that hard. No wallet can bring more than a tenth of a full room, and a room only goes on when it is full. After a yes it takes at least three other wallets to be certain about one ballot, and all of them must have said no. After a no it takes at least six, and all of them must have said lock. Two wallets can never do it. Every full room shows its own numbers.</p>
+<p class="read"><b>But one person can own three wallets.</b> That person could do it alone.</p></section>
+
+<section aria-labelledby="see"><h2 id="see">Who can see what</h2>
+<table class="see">
+<thead><tr><th scope="col">Who</th><th scope="col">Deposits, times, new ballots sent</th><th scope="col">The one answer</th><th scope="col">What your ballot says</th></tr></thead>
+<tbody>
+<tr><th scope="row">Everybody</th><td data-label="Deposits, times, new ballots sent">Yes</td><td data-label="The one answer">Yes</td><td data-label="What your ballot says"><b>No</b></td></tr>
+<tr><th scope="row">People in the room</th><td data-label="Deposits, times, new ballots sent">Yes</td><td data-label="The one answer">Yes</td><td data-label="What your ballot says"><b>No.</b> But three or more other wallets that compare their ballots can sometimes be certain</td></tr>
+<tr><th scope="row">The creator of the token</th><td data-label="Deposits, times, new ballots sent">Yes</td><td data-label="The one answer">Yes</td><td data-label="What your ballot says"><b>No</b></td></tr>
+<tr><th scope="row">Our server</th><td data-label="Deposits, times, new ballots sent">Yes</td><td data-label="The one answer">Yes</td><td data-label="What your ballot says"><b>No.</b> Your device seals the ballot, and it goes to Zama and the chain, never to our server</td></tr>
+<tr><th scope="row">This website</th><td data-label="Deposits, times, new ballots sent">Yes</td><td data-label="The one answer">Yes</td><td data-label="What your ballot says"><b>You have to trust it.</b> It seals your ballot in code that we serve, and forgets your choice. A changed page could read it</td></tr>
+<tr><th scope="row">The holders of Zama's key</th><td data-label="Deposits, times, new ballots sent">Yes</td><td data-label="The one answer">Yes</td><td data-label="What your ballot says"><b>Only together.</b> The key is split between several operators. If enough of them broke the rules at once, they could open ballots, also old ones, or sign a false answer</td></tr>
+</tbody></table>
+<p class="read">Not even you can open your ballot later. So this site gives you nothing that proves how you voted. But somebody who changes the program on their own device could keep a proof. A new ballot is public, so a buyer of votes can see whether the proven ballot was the last one. A room does not protect a person who sells the vote or is forced.</p></section>
+
+<section aria-labelledby="limits"><h2 id="limits">What can still go wrong</h2>
+<ul class="limits">
+<li><b>People outside can sell.</b> A room binds only the tokens in it. Its page shows how much is outside.</li>
+<li><b>A no does not protect you.</b> If enough others say lock, you are locked with them until the same moment.</li>
+<li><b>One person can have several wallets.</b> The limit of a tenth is per wallet. Somebody with ten wallets can fill a room alone.</li>
+<li><b>Amounts and times are public.</b> Everybody sees what you brought, and that you changed your ballot at a certain time.</li>
+<li><b>Zama's network may not answer.</b> Then there is no lock, and everybody can take everything back 24 hours after the window. Leaving never needs Zama or us.</li>
+<li><b>Zama can change its contracts.</b> They decide who may read a ballot and which signatures count for an answer. They cannot keep your tokens.</li>
+<li><b>The launchpad can change too.</b> The owner of the OpenFour contracts can replace parts of them, and until a token leaves the launch that can change how it moves. For $HUDL that owner is us.</li>
+<li><b>The contract may have a mistake.</b> No audit has been done. Nobody can pause or repair it, not even us.</li>
+<li><b>It says nothing about the price.</b> A lock only promises that these tokens do not move.</li>
+</ul></section>
+
+<section aria-labelledby="check"><h2 id="check">Check it yourself</h2>
+<p class="read">The rules are in one contract on BNB Smart Chain Testnet. It has no owner, no fee, no pause and cannot be changed.</p>
+<p class="address-big"><!--address--> <span class="nowrap"><button type="button" class="link" data-copy="<!--rooms-->">Copy<span class="sr"> the address of the room contract</span></button> <a href="https://testnet.bscscan.com/address/<!--rooms-->" target="_blank" rel="noopener">BscScan</a> <a href="https://repo.sourcify.dev/97/<!--rooms-->" target="_blank" rel="noopener">Source code</a></span></p>
+<p class="read">With <a href="https://getfoundry.sh" target="_blank" rel="noopener">Foundry</a> you can ask it directly. This asks about room 3, where we tested a lock with our own wallets, and about one of them.</p>
+<pre tabindex="0"><code>cast call <!--rooms--> "statusOf(uint256)(uint8)" 3 \
+  --rpc-url https://bsc-testnet-rpc.publicnode.com
+
+cast call <!--rooms--> "getMember(uint256,address)(uint64,bytes32)" 3 \
+  0xCe1A37Cf1B407aC2F91Dc7ba6C4CAE4A73c35F01 \
+  --rpc-url https://bsc-testnet-rpc.publicnode.com</code></pre>
+<p class="read">The first answer is the status: 5 is locked, 6 is over after a lock. The second has two values: the tokens of the wallet in millionths, and a reference to an encrypted number, which is the same tokens for a lock or 0 for a no. Nobody gets more than this reference. Both values are zero after the wallet took everything out.</p>
+<p class="read">Our server only lists rooms, sends notices, asks Zama for the one answer and plays the bots. Anybody can do the asking too: the room page has a button for it. If our server is down, the room page reads the chain instead.</p></section>
+
+<section aria-labelledby="before"><h2 id="before">Where the ideas come from</h2>
+<p class="read">That people promise something only if enough others do is old. Economists call it an assurance contract, and crowdfunding works like that. Adding up encrypted votes and opening only one yes or no exists in other projects too. New to us is the combination: holders of one token, a secret ballot that counts as much as the deposit, and the same result for everybody in the room.</p></section>
+
+<section aria-labelledby="test"><h2 id="test">This is a test</h2>
+<p class="read">Nobody Moves runs on a testnet only. The tokens have no value. They were launched with our own copy of OpenFour, the launch protocol that Four.meme publishes, because a token on their own testnet contracts needs a signature from them. Four.meme is not our partner. The encryption comes from Zama.</p>
+<div class="actions"><a class="btn" href="/practice">Try it in a practice room</a><a class="btn line" href="/open">Open a room</a></div></section>
+</main>
+<!--footer-->
+<script type="module" src="/src/pages/plain.js"></script>
+</body>
+</html>

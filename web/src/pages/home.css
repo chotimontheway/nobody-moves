@@ -1,0 +1,38 @@
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap) clamp(2rem, 4vw, 4.5rem); align-items: start; padding-block: clamp(1rem, 3vw, 2.5rem) 0; }
+.hero-say { display: grid; gap: 1.5rem; }
+.hero h1 { font-size: clamp(2.625rem, 1.2rem + 4.3vw, 5.25rem); }
+.hero figcaption { display: grid; gap: 0.25rem; margin-top: 0.5rem; padding-left: 2.6rem; min-height: 6.2rem; align-content: start; }
+.hero figcaption > p:first-child { font-size: 1.25rem; font-weight: 700; line-height: 1.35; min-height: 2.7em; max-width: 34rem; }
+.story-do { display: flex; gap: 1.5rem; }
+@media (max-width: 1023px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; }
+  .hero-say { display: contents; }
+  .hero-plan { max-width: 44rem; width: 100%; }
+  .hero-say > :last-child { order: 1; }
+}
+@media (max-width: 599px) { .hero figcaption { padding-left: 0; min-height: 7.5rem; } }
+
+/* Four rooms of one building, with openings between them. */
+.corridor { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--wall-width); border: var(--wall-width) solid var(--wall); background: var(--wall); }
+.corridor li { position: relative; background: var(--panel); padding: 1.25rem 1.25rem 1.75rem; display: grid; gap: 0.6rem; align-content: start; }
+.corridor li + li::before { content: ""; position: absolute; background: var(--panel); left: calc(-1 * var(--wall-width)); width: var(--wall-width); bottom: 1.75rem; height: 3.5rem; }
+.corridor .plan { margin-bottom: 0.75rem; }
+@media (max-width: 1099px) {
+  .corridor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .corridor li:nth-child(3)::before { display: none; }
+}
+@media (max-width: 599px) {
+  .corridor { grid-template-columns: minmax(0, 1fr); }
+  .corridor li + li::before { display: block; left: auto; right: 2rem; bottom: auto; top: calc(-1 * var(--wall-width)); width: 4rem; height: var(--wall-width); }
+}
+
+.sides { margin-block: 1.75rem 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sides > div { display: grid; gap: 1rem; align-content: start; padding: 0.5rem var(--gap) 1.5rem 0; font-size: 1.1875rem; }
+.sides h3 { font-size: 1.5rem; font-weight: 900; }
+.sides .behind { background: var(--ink); color: var(--page); padding: 1.5rem var(--gap) 1.75rem; }
+@media (max-width: 759px) { .sides { grid-template-columns: minmax(0, 1fr); } .sides > div { padding-right: 0; } .sides .behind { padding: 1.25rem; } }
+
+.sides ~ p + p { margin-top: 0.75rem; }
+
+.rooms-box { margin-top: 1.25rem; min-height: 12rem; }
+.none-free { margin-bottom: 1rem; }

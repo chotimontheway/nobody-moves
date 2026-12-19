@@ -1,0 +1,60 @@
+/* Colours, type and sizes. Text has a contrast of 4.5 or more on every ground it stands on, edges of controls 3. */
+
+@font-face {
+  font-family: "Overpass";
+  src: url("/fonts/overpass.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  ascent-override: 96%;   /* puts capitals in the middle of a line, as on a sign */
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overpass Mono";
+  src: url("/fonts/overpass-mono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#e6e7e8, #17191b);      /* concrete */
+  --panel: light-dark(#f6f6f7, #212427);
+  --ink: light-dark(#16181a, #eff0f1);
+  --ink-2: light-dark(#4c5257, #aeb4b9);
+  --line: light-dark(#b9bdc1, #42474c);      /* dividers only, never the only edge of a control */
+  --control: light-dark(#5f666c, #8b9298);   /* edges of inputs and choices */
+  --focus: light-dark(#0b57c9, #7fb2ff);
+  --error: light-dark(#a8261b, #ff9a8c);
+
+  --tape: #ffd400;
+  --tape-ink: #16181a;
+
+  --wall: light-dark(#16181a, #dfe1e3);
+  --floor: light-dark(#f6f6f7, #212427);
+  --tiles: light-dark(#d3d9de, #343b42);
+  --joint: light-dark(#c3c8cd, #4a5056);
+  --paper: light-dark(#ffffff, #f3f3f1);
+  --person-a: light-dark(#7487a0, #8798ae);
+  --person-b: light-dark(#8597ac, #76879d);
+  --person-c: light-dark(#66798f, #98a8bb);
+  --person-head: light-dark(#3a4756, #2a333d);
+
+  --text: "Overpass", "Highway Gothic", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono: "Overpass Mono", ui-monospace, Consolas, "Courier New", monospace;
+
+  --h1: clamp(2.5rem, 1.35rem + 5vw, 5.5rem);
+  --h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.875rem);
+  --h3: 1.3125rem;
+  --lead: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
+  --body: 1.0625rem;
+  --small: 0.9375rem;                         /* nothing is smaller than this */
+  --gap: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --section: clamp(3.5rem, 2.5rem + 4.5vw, 7rem);
+  --wall-width: clamp(6px, 0.7vw, 10px);
+}

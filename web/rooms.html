@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<!--picture-->
+<title>Rooms: Nobody Moves</title>
+<meta name="description" content="All rooms: gathering, locked and over.">
+<meta property="og:title" content="Rooms: Nobody Moves">
+<meta property="og:description" content="All rooms: gathering, locked and over.">
+<link rel="stylesheet" href="/src/pages/pages.css">
+</head>
+<body>
+<!--header-->
+<main id="main" class="wrap">
+<div class="page-top"><h1>Rooms</h1><p class="lead read">Every room is for one token. Join one that still gathers, or see how the others ended.</p></div>
+<section aria-label="List of rooms">
+<div class="filter"><div class="opts" role="radiogroup" aria-label="Which rooms" id="filter">
+<label><input type="radio" name="filter" value="open" checked autocomplete="off">Running</label>
+<label><input type="radio" name="filter" value="locked" autocomplete="off">Locked</label>
+<label><input type="radio" name="filter" value="over" autocomplete="off">Over</label>
+</div><a class="btn line" href="/open">Open a room</a></div>
+<div id="list" class="list" aria-busy="true"></div>
+<p id="more" hidden><button type="button" class="btn line small">Show more</button></p>
+</section>
+</main>
+<!--footer-->
+<script type="module" src="/src/pages/rooms.js"></script>
+</body>
+</html>

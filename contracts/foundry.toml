@@ -1,0 +1,18 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = []
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+# Every top-level call in a test is its own transaction, so a missing FHE.allowThis fails the test.
+isolate = true
+
+[fuzz]
+runs = 64
+
+[rpc_endpoints]
+bnb_smart_chain_testnet = "https://bsc-testnet-rpc.publicnode.com"

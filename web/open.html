@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<!--picture-->
+<title>Open a room: Nobody Moves</title>
+<meta name="description" content="Choose a token and the terms, and gather its holders in a room.">
+<meta property="og:title" content="Open a room: Nobody Moves">
+<meta property="og:description" content="Choose a token and the terms, and gather its holders in a room.">
+<link rel="stylesheet" href="/src/pages/pages.css">
+</head>
+<body>
+<!--header-->
+<main id="main" class="wrap">
+<div class="page-top"><h1>Open a room</h1><p class="lead read">Anybody can open a room. It costs only the network fee, and nobody can change it afterwards, not even you.</p>
+<p class="read"><b>This test version only takes plain tokens from our own copy of OpenFour.</b> Our test token there is $HUDL. Tokens from the contracts of Four.meme do not work here yet.</p></div>
+<div class="open-grid">
+<div class="choices">
+<section class="field" aria-labelledby="token-title"><h2 id="token-title" class="ask-title">Token</h2>
+<div id="picked"></div>
+<form id="picker" novalidate><div class="box"><input id="search" name="q" autocomplete="off" spellcheck="false" placeholder="Name or address" aria-label="Find a token by name or address"></div><div id="found" aria-live="polite"></div></form>
+</section>
+<form id="terms" novalidate>
+<fieldset class="field"><legend class="ask-title">Goal</legend><p class="muted">How much of the supply a yes needs at least. The room fills at one and a half times that.</p><div class="opts" data-choice="goalBps"></div></fieldset>
+<fieldset class="field"><legend class="ask-title">Time to gather</legend><p class="muted">If the room is not full by then, it is over and everybody takes everything back.</p><div class="opts" data-choice="gather"></div></fieldset>
+<fieldset class="field"><legend class="ask-title">Window</legend><p class="muted">After the last call the door shuts. For this long ballots can still change, and nobody can leave.</p><div class="opts" data-choice="window"></div></fieldset>
+<fieldset class="field"><legend class="ask-title">Lock</legend><p class="muted">How long nobody moves after a yes.</p><div class="opts" data-choice="lock"></div></fieldset>
+<fieldset class="field"><legend class="ask-title">A seat for the creator</legend><label class="check"><input type="checkbox" name="creatorSeat" autocomplete="off"><span>The room cannot fill before the creator of the token is in it too. The creator's ballot is as secret as all others.</span></label></fieldset>
+<button type="button" class="link" id="usual" hidden>Back to the usual choice</button>
+</form>
+</div>
+<section class="summary" aria-labelledby="means"><h2 id="means">What this means</h2><div id="summary"></div><div id="go"></div></section>
+</div>
+</main>
+<!--footer-->
+<script type="module" src="/src/pages/open.js"></script>
+</body>
+</html>

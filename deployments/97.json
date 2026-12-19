@@ -1,0 +1,40 @@
+{
+  "chainId": 97,
+  "token": {
+    "address": "0x6918359413133e9bA57606F6805cB9265Ee64a2D",
+    "vault": "0xA30b1a1347F9FC1a19906Ec2C20d69b05ea97743",
+    "creator": "0x9beEe0291Fe456746a01b9dD2f46667df21f22AA",
+    "name": "Huddle",
+    "symbol": "HUDL",
+    "block": 149333973
+  },
+  "market": {
+    "address": "0xd0FC6d053fD4b0680dCcf7520598B320c9224EF9",
+    "reusedFrom": "Still Holding"
+  },
+  "rooms": {
+    "address": "0x7B73426b28646E04d3Fda3236f82c6918212d3BD",
+    "block": 149339880,
+    "args": [
+      "0xd0FC6d053fD4b0680dCcf7520598B320c9224EF9"
+    ],
+    "tx": "0x3c8566063566ab259c2671b89809528fd657f92cf5e2756dddf9be42c94744db"
+  },
+  "ours": {
+    "deployer": "0x9beEe0291Fe456746a01b9dD2f46667df21f22AA",
+    "host": "0xCfD9f9B7295A9d84F866c98996F401Ea195333b0",
+    "runner": "0x4541A3b089f6FC91F4dDAdA5155328EEf21851A4",
+    "player": "0x8cC7739267AFa9b88a681c580BfF896cf604F9d5",
+    "bots": [
+      "0xCe1A37Cf1B407aC2F91Dc7ba6C4CAE4A73c35F01",
+      "0x21AC658ce8FD48293A8834C7696e5Cb26428E3d4",
+      "0xC06D7Ca2ED18F2EFdf9F205D61E49c21C71D01F4",
+      "0x1f219006EaadB582b49F9C75720859d1E0d03377",
+      "0xA8A22553a582ec242Ef1eAd32Aa35ccc8A437d31",
+      "0x327E11A5f913F94746ceDC59C6e425dE807E5eed",
+      "0xF4933c394Cb07dF6Da41644F9C45c04d028029a6",
+      "0x66B07A1B8AC3cFEF21C2aA40ce3c2279408A83c9",
+      "0x1AcF06f70e0641E3cbaF879CFa1fF45850619bF2"
+    ]
+  }
+}

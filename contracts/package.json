@@ -1,0 +1,13 @@
+{
+  "name": "nobody-moves-contracts",
+  "private": true,
+  "version": "0.0.0",
+  "devDependencies": {
+    "@fhevm/forge": "0.14.2",
+    "@fhevm/solidity": "0.14.9",
+    "@openzeppelin/contracts": "5.6.1",
+    "@openzeppelin/contracts-upgradeable": "5.6.1",
+    "encrypted-types": "0.0.4",
+    "forge-std": "https://github.com/foundry-rs/forge-std/archive/refs/tags/v1.11.0.tar.gz"
+  }
+}
