@@ -51,6 +51,8 @@ What an explorer cannot show, [practice.mjs](scripts/trial/practice.mjs) checks:
 
 The practice room at the top of the table was played through the website in headless Chrome with a practice wallet, with the real server and its nine bots. Once the site was public we played another one there, [room 8](https://testnet.bscscan.com/tx/0xe44ebddfa648e357a59cd45574b1f7108da8cd060a6677676079ac2c2e9260f1), at phone width, from the first tap until everybody had taken everything out. The other wallets in all rooms are ours too.
 
+On 2026-12-20 we checked the count through the public website with ballots that we knew. Six of nine wallets said lock. The tenth joined in the browser with a lock and sent a lock again in the window, so one wrong ballot would have turned the answer. It was [a signed yes](https://testnet.bscscan.com/tx/0x6ba4897e7b6e5e070fb8d0a4331f6be3af3a6264fd3320c9ec5ed669f9b176d3), room 14.
+
 A second browser followed room 8 with notices on. Our server sent one when the room was locked and one when the lock ended, and Chrome showed both.
 
 Large downloads: with the first download of Zama's key and of the encryption program stopped halfway on purpose, the page started both again by itself after about 10 seconds, the ballot was sealed and sent, and the room was played to its end. With the same code in our earlier project we also tried a line of 800 kbit/s: each file was asked for once, and encrypting was ready after about two minutes. When the file never arrives, the page says so and offers to try again.
