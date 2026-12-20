@@ -160,6 +160,10 @@ The scripts and the server use the same wallets. Start the server with `RUNNER=o
 | [scripts/](scripts) | Deployment, the local site, and trial runs on the testnet. |
 | [deployments/](deployments) | The addresses. |
 
+## Team
+
+One person: Kei, who does everything, from the idea and the contracts to the server, the website and the tests.
+
 ## Built with
 
 - [Zama](https://docs.zama.org): `@zama-fhe/sdk`, `@fhevm/solidity` and `@fhevm/forge`, BSD-3-Clause-Clear
