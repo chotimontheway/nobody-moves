@@ -45,7 +45,9 @@ These transactions ran on 2026-12-19 (UTC) against the contract in the [README](
 | All tokens are there, but the room only starts when the creator sits down | 462,147 | [0x9b6f1fe2b908e081a14d5bf78fbebfd05417a382ae59a395a7693000e8bea6b7](https://testnet.bscscan.com/tx/0x9b6f1fe2b908e081a14d5bf78fbebfd05417a382ae59a395a7693000e8bea6b7) |
 | That room's answer, a signed yes. It came late, see below | 384,403 | [0x4851507aec2f085ae22ced4869f49d81e880bbeba0776f1e330e0e4e4eba5ae6](https://testnet.bscscan.com/tx/0x4851507aec2f085ae22ced4869f49d81e880bbeba0776f1e330e0e4e4eba5ae6) |
 
-The last room is room 3. Its ballots closed at 09:10 UTC while our server was not running, and nobody else asked for the answer. The server started again at 11:50 and posted it within half a minute. The lock still ended at 09:10 UTC on the next day, because a late answer does not move it. On 2026-12-22 all eleven wallets took everything out, the [creator last](https://testnet.bscscan.com/tx/0x5d2af78c3eb9d79bc40806618268c37ba6a5ff912bbe3c3933ef3fab750330bc), and the room is empty.
+The last three lines are about room 3. Its ballots closed at 09:10 UTC while our server was not running, and nobody else asked for the answer. The server started again at 11:50 and posted it within half a minute. The lock still ended at 09:10 UTC on the next day, because a late answer does not move it. On 2026-12-22 all eleven wallets took everything out, the [creator last](https://testnet.bscscan.com/tx/0x5d2af78c3eb9d79bc40806618268c37ba6a5ff912bbe3c3933ef3fab750330bc), and the room is empty.
+
+On 2026-12-22 we filled [room 16](https://nobodymoves.moonshiftlabs.xyz/r/16) with eleven of our own wallets, for a lock of seven days. Its ballots closed at 13:39:40 UTC. Our server [started the count](https://testnet.bscscan.com/tx/0xff8d33779c55249d7ec29edf4222700a7110d719136ed2387fef26d495bb1042) one second later and [posted the signed yes](https://testnet.bscscan.com/tx/0xe4b64d42fdc04e21f9d960efea6c94d98bc2d7154108ba8d4d4357cd6c2dec2c) six seconds after that. The lock ends on 2026-12-29 at 13:39:40 UTC.
 
 What an explorer cannot show, [practice.mjs](scripts/trial/practice.mjs) checks: a ballot without Zama's proof and somebody else's ballot are refused, a flipped answer is refused, Zama refuses to decrypt a ballot or the tally for anybody, and nobody gets out while the room is locked. It sends transactions and needs keys in `.env`.
 
@@ -63,5 +65,5 @@ Large downloads: with the first download of Zama's key and of the encryption pro
 - On a real phone, and in Safari or Firefox.
 - Notices on an iPhone, and in browsers other than Chrome.
 - With wallets that are not ours.
-- A lock of 3 or 7 days, and an answer that never comes, on the real testnet. The contract tests cover both.
+- The end of a lock of 3 or 7 days, and an answer that never comes, on the real testnet. A lock of 7 days is running in room 16. The contract tests cover both.
 - The contract has no audit.

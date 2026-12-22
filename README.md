@@ -8,7 +8,9 @@ Only that one yes or no is ever opened. No ballot is ever opened, and nobody lea
 
 The ballots are encrypted with [Zama's FHEVM](https://docs.zama.org). The tokens are launched with [OpenFour](https://github.com/four-meme-community/openfour-docs), the open launchpad contracts of Four.meme.
 
-**Try it: [nobodymoves.moonshiftlabs.xyz](https://nobodymoves.moonshiftlabs.xyz)**, or go straight to [a practice room](https://nobodymoves.moonshiftlabs.xyz/practice). It takes about ten minutes and needs no wallet. Two that are over: [one that said yes](https://nobodymoves.moonshiftlabs.xyz/r/8) and [one that said no](https://nobodymoves.moonshiftlabs.xyz/r/2).
+**Try it: [nobodymoves.moonshiftlabs.xyz](https://nobodymoves.moonshiftlabs.xyz)**, or go straight to [a practice room](https://nobodymoves.moonshiftlabs.xyz/practice). It takes about ten minutes and needs no wallet. Two that are over: [one that said yes](https://nobodymoves.moonshiftlabs.xyz/r/8) and [one that said no](https://nobodymoves.moonshiftlabs.xyz/r/2). And [one with a lock of seven days](https://nobodymoves.moonshiftlabs.xyz/r/16), from 2026-12-22 to 2026-12-29, filled with our own wallets.
+
+![Room 16 after the answer: eleven wallets seen from above, yellow tape across the room, and the words "Yes. Nobody moves." with the time until the lock ends](docs/room.png)
 
 This is a testnet project on BNB Smart Chain Testnet (chain 97). The tokens have no value and the contract has not been audited.
 

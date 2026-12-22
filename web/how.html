@@ -67,11 +67,11 @@
 <p class="read">The rules are in one contract on BNB Smart Chain Testnet. It has no owner, no fee, no pause and cannot be changed.</p>
 <p class="address-big"><!--address--> <span class="nowrap"><button type="button" class="link" data-copy="<!--rooms-->">Copy<span class="sr"> the address of the room contract</span></button> <a href="https://testnet.bscscan.com/address/<!--rooms-->" target="_blank" rel="noopener">BscScan</a> <a href="https://repo.sourcify.dev/97/<!--rooms-->" target="_blank" rel="noopener">Source code</a></span></p>
 <p class="read"><b>Never send tokens straight to this address.</b> Only joining a room counts, and nobody can send them back.</p>
-<p class="read">With <a href="https://getfoundry.sh" target="_blank" rel="noopener">Foundry</a> you can ask it directly. This asks about room 3, where we tested a lock with our own wallets, and about one of them.</p>
-<pre tabindex="0"><code>cast call <!--rooms--> "statusOf(uint256)(uint8)" 3 \
+<p class="read">With <a href="https://getfoundry.sh" target="_blank" rel="noopener">Foundry</a> you can ask it directly. This asks about <a href="/r/16">room 16</a>, a lock of seven days with our own wallets, and about one of them.</p>
+<pre tabindex="0"><code>cast call <!--rooms--> "statusOf(uint256)(uint8)" 16 \
   --rpc-url https://bsc-testnet-rpc.publicnode.com
 
-cast call <!--rooms--> "getMember(uint256,address)(uint64,bytes32)" 3 \
+cast call <!--rooms--> "getMember(uint256,address)(uint64,bytes32)" 16 \
   0xCe1A37Cf1B407aC2F91Dc7ba6C4CAE4A73c35F01 \
   --rpc-url https://bsc-testnet-rpc.publicnode.com</code></pre>
 <p class="read">The first answer is the status: 5 is locked, 6 is over after a lock. The second has two values: the tokens of the wallet in millionths, and a reference to an encrypted number, which is the same tokens for a lock or 0 for a no. Nobody gets more than this reference. Both values are zero after the wallet took everything out.</p>
