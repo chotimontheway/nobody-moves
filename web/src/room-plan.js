@@ -20,6 +20,7 @@ const CROWD = 0.42; // how much of the floor the people of a full room stand on
  * @property {number} chair share of a full room that the creator's chair is made for, 0 without a chair
  * @property {{label: string, time: string}} sign words beside the door
  * @property {string} full the fill in words, "62%"
+ * @property {boolean} [atVote] an empty room as it was at the vote, drawn faded
  */
 
 const SIGNS = {
@@ -185,7 +186,7 @@ function measure(geo, scene) {
   if (!geo.large) return '';
   const x = geo.narrow ? 20 : 30, end = n(geo.y + geo.h * scene.fill), font = geo.narrow ? 13 : 15;
   return `<path class="rail" d="M${x} ${geo.y}v${n(geo.h)}M${x - 5} ${n(geo.y + geo.h)}h10"/><path class="span" d="M${x - 6} ${geo.y}h12M${x} ${geo.y}V${end}M${x - 6} ${end}h12"/>
-<text class="note" font-size="${font}" text-anchor="end" transform="translate(${x - 9} ${geo.y}) rotate(-90)">${scene.full} ${isOver(scene.status) ? 'still inside' : 'full'}</text>`;
+<text class="note" font-size="${font}" text-anchor="end" transform="translate(${x - 9} ${geo.y}) rotate(-90)">${scene.full} ${scene.atVote ? 'at the vote' : isOver(scene.status) ? 'still inside' : 'full'}</text>`;
 }
 
 function sign(geo, { label, time }) {
@@ -250,7 +251,7 @@ function inside(scene, geo, spots, interactive) {
 <g class="measure">${measure(geo, scene)}</g><g class="sign">${sign(geo, scene.sign)}</g>${tapes(geo)}`;
 }
 
-const open = (geo, scene, role) => `<svg class="plan" data-size="${geo.size}" data-status="${scene.status}" data-door="${isOpen(scene.status) ? 'open' : 'shut'}" viewBox="0 0 ${geo.width} ${geo.height}" width="${geo.width}" height="${geo.height}" ${role}>`;
+const open = (geo, scene, role) => `<svg class="plan" data-size="${geo.size}" data-status="${scene.status}" data-door="${isOpen(scene.status) ? 'open' : 'shut'}"${scene.atVote ? ' data-vote' : ''} viewBox="0 0 ${geo.width} ${geo.height}" width="${geo.width}" height="${geo.height}" ${role}>`;
 
 /** The plan as SVG text, without any motion. `label` describes it, leave it out when the text beside it says the same. */
 export function drawPlan(scene, { width = 720, size = 'large', label = '' } = {}) {

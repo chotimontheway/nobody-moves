@@ -2,6 +2,7 @@
 // no test BNB.
 import { CHAIN_ID, CHAIN_NAME } from '../../shared/chain.js';
 import { esc } from '../../shared/format.js';
+import { GAME_GAS } from '../../shared/rules.js';
 import { $, announce } from './ui/dom.js';
 import { address, copyButton, notice } from './ui/parts.js';
 import { openSheet } from './ui/sheet.js';
@@ -14,7 +15,7 @@ const MICRO = 10n ** 12n; // wei
  * The wei that each step needs: the gas we measured at 0.1 gwei and a fifth more, as `ask` in wallet.js, which checks the
  * exact number before it sends. `game` is a whole practice: join, one new ballot, take out.
  */
-export const FEE = { open: 30n * MICRO, join: 65n * MICRO, ballot: 50n * MICRO, out: 15n * MICRO, answer: 70n * MICRO, game: 110n * MICRO };
+export const FEE = { open: 30n * MICRO, join: 65n * MICRO, ballot: 50n * MICRO, out: 15n * MICRO, answer: 70n * MICRO, game: GAME_GAS };
 
 export const faucetLink = `<a class="btn line small" href="${FAUCET}" target="_blank" rel="noopener">Get test BNB</a>`;
 

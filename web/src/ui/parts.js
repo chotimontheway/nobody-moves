@@ -31,7 +31,7 @@ export function roomRow(room, now, { extra = '' } = {}) {
   const voted = isOver(status) && room.fullTotal, seen = voted ? { ...room, total: room.fullTotal, members: room.fullMembers, creatorUnits: room.seat } : room;
   const kind = room.practice ? ', practice' : room.onlyOurs ? ', a test of ours' : isOurs(room.opener) ? ', opened by us' : '';
   // The seat of the creator comes on top of a full room, and "82 of 75" would look like a mistake.
-  const amount = seen.total > room.full ? `${tokens(seen.total)} tokens` : `${tokens(seen.total)} of ${tokens(room.full, { up: true })}`;
+  const amount = BigInt(seen.total) > BigInt(room.full) ? `${tokens(seen.total)} tokens` : `${tokens(seen.total)} of ${tokens(room.full, { up: true })}`;
   return `<li><a class="room-row num" href="/r/${esc(room.id)}">${drawPlan(sceneOf(seen, null, { status, size: 'small' }), { width: 168, size: 'small' })}
 <span><b>${esc(name)}</b><span>${esc(room.token.name)}, room ${esc(room.id)}${kind}</span>${extra && `<span class="big">${esc(extra)}</span>`}</span>
 <span><span class="big">${esc(what)}</span><span>${esc(when)}</span></span>
@@ -41,7 +41,7 @@ export function roomRow(room, now, { extra = '' } = {}) {
 /** Rooms that have not ended, first those that a visitor can still join. `most`: how many rows at most. */
 export function runningRooms(rooms, now, most = Infinity) {
   const isFree = (room) => canJoin(room, statusAt(room, now)), list = [...rooms].sort((a, b) => isFree(b) - isFree(a)).slice(0, most);
-  return `${rooms.some(isFree) ? '' : '<p class="none-free">Nobody can join these rooms any more. <a href="/practice">Try a practice room</a> or <a href="/open">open your own</a>.</p>'}
+  return `${rooms.some(isFree) ? '' : `<p class="none-free">Nobody can join ${list.length === 1 ? 'this room' : 'these rooms'} any more. <a href="/practice">Try a practice room</a> or <a href="/open">open your own</a>.</p>`}
 <ul class="rooms">${list.map((room) => roomRow(room, now)).join('')}</ul>`;
 }
 

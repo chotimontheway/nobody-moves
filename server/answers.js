@@ -97,11 +97,12 @@ export function createAnswers(store) {
     return row ? { ...toToken(row), vault: row.vault } : null;
   }
 
-  /** The newest real rooms of a token, and what became of all of them. */
+  /** The newest real rooms of a token, and what became of all of them. Opening a room is free, so empty ones never push out those that somebody used. */
   const tokenRooms = (address) => keep(getAddress(address), () => {
     const now = nowOf(), of = 'WHERE rooms.token = ? AND NOT practice';
     return {
-      now, rooms: store.all(`${SELECT_ROOM} ${of} ORDER BY rooms.id DESC LIMIT ?`, getAddress(address), TOKEN_ROOMS).map((row) => toRoom(row, now)),
+      now, rooms: store.all(`${SELECT_ROOM} ${of} ORDER BY EXISTS (SELECT 1 FROM members WHERE room_id = rooms.id) DESC, rooms.id DESC LIMIT ?`, getAddress(address), TOKEN_ROOMS)
+        .map((row) => toRoom(row, now)).sort((a, b) => b.id - a.id),
       record: { ...store.one(
         `SELECT count(*) AS opened, count(iif(leave_until > 0 AND leave_until <= ?2, 1, NULL)) AS filled, count(iif(answer = 1, 1, NULL)) AS locked,
            count(iif(answer = 2, 1, NULL)) AS notEnough, count(iif(answer = 1 AND leave_until + window + lock <= ?2, 1, NULL)) AS kept

@@ -39,6 +39,9 @@
 .who.chosen .ring { stroke: var(--ink); stroke-width: 2.5; }
 .who:focus-visible .ring { stroke: var(--focus); stroke-width: 4; }
 
+/* Nobody is there any more. */
+.plan[data-vote] :is(.people, .filled) { opacity: 0.4; }
+
 .plan .more circle { fill: var(--person-a); }
 .plan .more rect { fill: var(--paper); stroke: var(--person-head); }
 .plan .more text { text-anchor: middle; font-weight: 800; fill: var(--tape-ink); }

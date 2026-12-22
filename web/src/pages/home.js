@@ -53,8 +53,9 @@ else {
 const list = $('#open-rooms');
 put(list, emptyRows());
 try {
-  const { now, rooms } = await api.firstRooms();
+  const { now, rooms, filter } = await api.firstRooms();
   learnTime(now);
+  if (filter === 'over') $('#open-now').textContent = 'The last rooms';
   put(list, rooms.length
     ? runningRooms(rooms, chainNow(), 4)
     : notice({ title: 'There are no rooms yet.', text: 'Open the first one for a token you hold, or try a practice room.', html: '<a class="btn small" href="/open">Open a room</a><a class="btn line small" href="/practice">Practice</a>' }));

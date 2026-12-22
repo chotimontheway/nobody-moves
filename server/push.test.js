@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { PRACTICE, USUAL } from '../shared/rules.js';
 import { createIndexer } from './indexer.js';
 import { createPush, loadVapidKeys } from './push.js';
-import { DAY, HOUR, emptyStore, fakeChain, useClock, who } from './testing.js';
+import { CREATOR, DAY, HOUR, emptyStore, fakeChain, useClock, who } from './testing.js';
 
 const keys = { p256dh: Buffer.alloc(65, 4).toString('base64url'), auth: Buffer.alloc(16, 7).toString('base64url') };
 const browser = (name) => ({ endpoint: `https://fcm.googleapis.com/fcm/send/${name}`, keys });
@@ -94,6 +94,24 @@ test('the other ends', async (t) => {
   await s.wait(2 * DAY);
   assert.deepEqual(s.titles(), ['ann: The PLUM room is not locked', 'ann: The PLUM room did not fill up', 'ann: The PLUM room got no answer']);
   assert.ok(s.sent.every(({ body }) => /Everybody can take everything out now\.$/.test(body)));
+});
+
+test('a room that gathers again says who can join', async (t) => {
+  const s = setup(t), { chain } = s, id = chain.open({ ...USUAL, creatorSeat: true });
+  s.fill(id);
+  chain.join(id, CREATOR);
+  await s.wait();
+  s.follow('ann', id);
+  chain.takeOut(id, CREATOR); // every other token is still there
+  await s.wait();
+  chain.join(id, CREATOR);
+  await s.wait();
+  chain.takeOut(id, who(1));
+  chain.takeOut(id, who(2));
+  await s.wait();
+  const [first, , second] = s.sent.map(({ body }) => body);
+  assert.match(first, /creator of the token left .* nobody else can join/);
+  assert.match(second, /not full any more\. You can join or leave until/);
 });
 
 test('what is not true any more is not sent: a server that slept, a chain that stands still', async (t) => {

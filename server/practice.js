@@ -3,7 +3,7 @@
 import { randomInt } from 'node:crypto';
 import { formatEther, getAddress, isAddress, maxUint256, parseEther, parseEventLogs } from 'viem';
 import { ABI, ADDR } from '../shared/chain.js';
-import { PRACTICE, UNIT_WEI, limitsOf } from '../shared/rules.js';
+import { GAME_GAS, PRACTICE, UNIT_WEI, limitsOf } from '../shared/rules.js';
 import { statusAt } from '../shared/status.js';
 import { createLimits } from './limits.js';
 import { Refused, brief, log, refusal } from './rpc.js';
@@ -18,7 +18,7 @@ const ROOMS_AT_ONCE = 6; // a bot holds 100,000 tokens and brings 15,000
 const KNOWN_WITHIN_MS = 20_000;
 const LIMITS = { room: { network: 6, all: 40 }, kit: { network: 3, all: 60 } }; // in 24 hours
 
-export const KIT_GAS = parseEther('0.0003');
+export const KIT_GAS = parseEther('0.0006'); // for about five games
 /** Test BNB is hard to get. Below `low` a wallet is filled up to `full` by the host. */
 export const GAS = {
   bot: { low: parseEther('0.0002'), full: parseEther('0.0005') }, // a room costs a bot about 0.00006
@@ -55,10 +55,10 @@ export function createPractice({ client, store, limits = createLimits(store), ho
 
   const leftToday = (kind) => LIMITS[kind].all - limits.total(kind);
 
-  /** Counts one handout before it is made. @returns {() => void} takes it back when nothing was given */
-  function reserve(kind, network, wallet) {
-    if (wallet && limits.hadWallet(kind, wallet)) {
-      throw new Refused(429, 'This wallet already got its test tokens today. If they are in a room, take them out there: you find it under My rooms. Otherwise try again tomorrow.');
+  /** Counts one handout before it is made. `again`: this wallet may have a second one. @returns {() => void} takes it back when nothing was given */
+  function reserve(kind, network, wallet, again = false) {
+    if (wallet && !again && limits.hadWallet(kind, wallet)) {
+      throw new Refused(429, 'This wallet already got its test tokens today. If they are in a room, take them out there: you find it under My rooms. If nothing arrived, use a new practice wallet. You can delete the old one in the wallet menu at the top. Otherwise try again tomorrow.');
     }
     if (limits.ofNetwork(kind, network) >= LIMITS[kind].network) {
       throw new Refused(429, kind === 'kit' ? 'Your network already got its test tokens for today. Try again tomorrow.' : 'Your network already opened its practice rooms for today. Try again tomorrow.');
@@ -275,17 +275,29 @@ export function createPractice({ client, store, limits = createLimits(store), ho
   /** Kits with gas that we can still pay today. They get at most half of what there is, so that one day never takes everything. */
   const payableKits = () => Math.max(0, Number((money.host - HOST_KEEPS - BigInt(limits.total('kit')) * KIT_GAS) / 2n / KIT_GAS));
 
+  const onTheWay = new Set(); // wallets that get their kit right now
+
   /** Test tokens for one practice room and a little gas. A wallet that has gas gets none. */
   async function kit(network, address) {
     if (typeof address !== 'string' || !isAddress(address, { strict: false })) throw new Refused(400, 'This is not a wallet address.');
-    const wallet = getAddress(address), { cap } = await termsOf(), wei = cap * UNIT_WEI;
-    const own = await client.getBalance({ address: wallet }), gasWei = own >= KIT_GAS ? 0n : KIT_GAS;
+    const wallet = getAddress(address);
+    if (onTheWay.has(wallet)) throw new Refused(429, 'Your kit is on its way. Look again in a minute.');
+    onTheWay.add(wallet);
+    try { return await give(network, wallet); } finally { onTheWay.delete(wallet); }
+  }
+
+  async function give(network, wallet) {
+    const { cap } = await termsOf(), wei = cap * UNIT_WEI;
+    const [own, held] = await Promise.all([client.getBalance({ address: wallet }), client.readContract({ ...TOKEN, functionName: 'balanceOf', args: [wallet] })]);
+    // The gas of its kit never came or is used up. Tokens are not sent twice: they may still be on their way, or sit in a room.
+    const onlyGas = limits.hadWallet('kit', wallet) && held >= wei && own < GAME_GAS, gasWei = own >= KIT_GAS ? 0n : KIT_GAS;
     await ourMoney();
-    if (money.tokens < wei) throw new Refused(503, 'We have no test tokens left to give away.');
+    if (!onlyGas && money.tokens < wei) throw new Refused(503, 'We have no test tokens left to give away.');
     if (money.host < HOST_KEEPS || (gasWei && !payableKits())) throw new Refused(503, 'We have no test BNB left to give away today. Try again tomorrow.');
-    const undo = reserve('kit', network, wallet), done = promise(gasWei);
-    money.tokens -= wei;
+    const undo = reserve('kit', network, wallet, onlyGas), done = promise(gasWei);
+    if (!onlyGas) money.tokens -= wei;
     try {
+      if (onlyGas) return { tx: (await host.pay(wallet, gasWei)).transactionHash, units: '0', gasWei: String(gasWei) };
       let tx, paid = gasWei;
       try {
         ({ transactionHash: tx } = await host.send({ ...TOKEN, functionName: 'transfer', args: [wallet, wei] }));

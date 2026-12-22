@@ -1,7 +1,7 @@
 // What a room is doing, in words. Used by lists and by the page of the room. Free of the browser.
 import { OURS } from '../../shared/addresses.js';
 import { amount, words } from '../../shared/format.js';
-import { decideAt, latestUnlock, unlockAt } from '../../shared/status.js';
+import { decideAt, isOver, latestUnlock, unlockAt } from '../../shared/status.js';
 
 const THOUSAND = 1_000_000_000n;
 /** An amount without decimals that nobody needs: "15,000,000", "12.5". */
@@ -21,6 +21,8 @@ export const wallets = (count) => `${Number(count)} wallet${count === 1 ? '' : '
 export const hasBots = ({ practice, opener }) => practice && (!opener || opener === OURS.host);
 /** Nobody else can join any more when the room is full, except for a creator who is missing. */
 export const canJoin = (room, status, wallet) => status === 'Gathering' && (BigInt(room.total) < BigInt(room.full) || wallet === room.token.creator);
+/** A finished practice room that nobody but us played. Before the end that only means that the visitor is not there yet. */
+export const onlyOursPlayed = (room, status) => Boolean(room.practice && isOver(status) && room.fullTotal && room.onlyOurs);
 /** What becomes of a room that somebody leaves in the last call, when it is not full any more. */
 export const belowFull = (room, now) => (now < room.gatherEnd ? 'it gathers again' : 'it is over, because the time to gather has ended');
 
@@ -48,21 +50,21 @@ export const terms = (room) => `Window ${length(room.window)}, lock ${length(roo
  * `clock` is { label, at }: what happens next and when. A locked room counts slowly, see `calm`.
  */
 export function atLength(room, status, now) {
-  const lock = length(room.lock), two = 'at least two thirds of the tokens in the room';
+  const lock = length(room.lock), two = 'at least two thirds of the tokens in the room', isEmpty = BigInt(room.total) === 0n;
   switch (status) {
     case 'Gathering':
       if (BigInt(room.total) >= BigInt(room.full) && creatorMissing(room)) {
         return { line: 'Full, but the creator is missing.', text: `This room has a seat for the token's creator. It cannot go on before the creator brings ${tokens(room.seat, { up: true })} $${room.token.symbol}. Until then everybody can leave.`, clock: { label: 'Gathering ends in', at: room.gatherEnd } };
       }
       return { line: `Gathering, ${fullness(room)} full.`, text: `The room fills at ${tokens(room.full, { up: true })} $${room.token.symbol}. Until then, and for ${room.practice ? '30 seconds' : 'one hour'} after, everybody can leave at any time.`, clock: { label: 'Gathering ends in', at: room.gatherEnd } };
-    case 'LastCall': return { line: 'Last call. The door is still open.', text: `The room is full. Whoever wants to leave must do it now. If that takes the room below full, ${belowFull(room, now)}.`, clock: { label: 'The door shuts in', at: room.leaveUntil } };
+    case 'LastCall': return { line: 'Last call. The door is still open.', text: `The room is full. Whoever wants to leave must do it now. If that takes the room below full${BigInt(room.seat) > 0n ? ', or if the creator leaves' : ''}, ${belowFull(room, now)}.`, clock: { label: 'The door shuts in', at: room.leaveUntil } };
     case 'Deciding': return { line: 'Window. The door is shut.', text: 'Nobody can take tokens out now, but ballots can change. Everybody in the room can still replace their sealed ballot as often as they like.', clock: { label: 'Ballots close in', at: decideAt(room) } };
     case 'Counting': return { line: 'Ballots are closed. One answer is being opened.', text: `Did ${two} say lock? Zama's network opens this one yes or no, and nothing else. It usually takes less than a minute.`, clock: null };
     case 'Locked': return { line: 'Yes. Nobody moves.', text: `Ballots for ${two} said lock. So everybody in this room is locked for ${lock}, also those who said no. Nobody knows who that was.`, clock: { label: 'The lock ends in', at: unlockAt(room), calm: true } };
-    case 'Unlocked': return { line: 'The lock was kept to its end.', text: `For ${lock} no token left this room. Everybody can take everything out, whenever they like.`, clock: null };
-    case 'NotEnough': return { line: 'No. Nobody is locked.', text: 'Ballots for fewer than two thirds of the tokens said lock. Everybody takes everything back, and no ballot is ever opened.', clock: null };
-    case 'NotFull': return { line: 'The room did not fill in time.', text: 'Nothing was asked and nobody was locked. Everybody can take everything back.', clock: null };
-    default: return { line: 'No answer came in time.', text: 'Nobody posted the answer in time, so nobody is locked. Everybody can take everything back.', clock: null };
+    case 'Unlocked': return { line: 'The lock was kept to its end.', text: `For ${lock} no token left this room. ${isEmpty ? 'Everybody has taken everything out.' : 'Everybody can take everything out, whenever they like.'}`, clock: null };
+    case 'NotEnough': return { line: 'No. Nobody is locked.', text: `Ballots for fewer than two thirds of the tokens said lock. ${isEmpty ? 'Everybody has taken everything out' : 'Everybody takes everything back'}, and no ballot is ever opened.`, clock: null };
+    case 'NotFull': return { line: 'The room did not fill in time.', text: `Nothing was asked and nobody was locked. ${isEmpty ? 'The room is empty.' : 'Everybody can take everything back.'}`, clock: null };
+    default: return { line: 'No answer came in time.', text: `Nobody posted the answer in time, so nobody is locked. ${isEmpty ? 'Everybody has taken everything out.' : 'Everybody can take everything back.'}`, clock: null };
   }
 }
 

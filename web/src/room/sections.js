@@ -4,11 +4,11 @@ import { esc, percent } from '../../../shared/format.js';
 import { isOver } from '../../../shared/status.js';
 import { walletsToExpose } from '../../../shared/secrecy.js';
 import { address, time, txLink } from '../ui/parts.js';
-import { hasBots, tokens, wallets } from '../words.js';
+import { hasBots, onlyOursPlayed, tokens, wallets } from '../words.js';
 
 const bigFirst = (a, b) => (BigInt(b.units) > BigInt(a.units) ? 1 : BigInt(b.units) < BigInt(a.units) ? -1 : 0);
 /** Was still inside when the door shut, so the ballot was counted. */
-const wasCounted = (room, m) => m.left === null || (room.leaveUntil > 0 && m.left >= room.leaveUntil);
+export const wasCounted = (room, m) => m.left === null || (room.leaveUntil > 0 && m.left >= room.leaveUntil);
 
 // ---- secrecy ----
 
@@ -21,6 +21,8 @@ function exposure(answer, count, whose, isKnown) {
 }
 
 const OF_BOTS = `<p class="read"><b>In a practice room nine of the ten wallets are ours.</b> We do not keep their ballots. But somebody who runs nine wallets could, and could then sometimes work out yours. Vote here as if we could read it.</p>`;
+const OF_US = '<p class="read"><b>Every wallet in this room was ours.</b> We played it as a test, so no ballot of a visitor was in it.</p>';
+const whoCouldTell = (room, status) => (onlyOursPlayed(room, status) ? OF_US : hasBots(room) ? OF_BOTS : '');
 
 export function secrecy(room, members, events, status, me) {
   const counted = members.filter((m) => wasCounted(room, m)), mine = counted.find((m) => m.wallet === me);
@@ -37,7 +39,7 @@ export function secrecy(room, members, events, status, me) {
   return `${title}
 <p class="read">${isLate ? 'The answer was not posted in time, so nobody is locked. But the count had started, so somebody may still read the yes or no from Zama, and people know their own ballots.' : `Nobody can open a ballot. But one answer ${room.answer ? 'came' : 'comes'} out, and people know their own ballots.`} ${mine ? 'This is what they could work out about yours.' : 'This is what they could work out about the wallet that brought the most. It is the easiest one.'}</p>
 <div class="exposed">${answers.map((answer) => exposure(answer, walletsToExpose(others, BigInt(one.units), answer), mine ? 'your' : 'this', room.answer)).join('')}</div>
-<p class="read">If some of them voted the other way, it takes more wallets. One person can own several wallets and do it alone.</p>${hasBots(room) ? OF_BOTS : ''}
+<p class="read">If some of them voted the other way, it takes more wallets. One person can own several wallets and do it alone.</p>${whoCouldTell(room, status)}
 <p class="read muted">We compute this from the deposits, which everybody can see.</p>`;
 }
 
@@ -64,12 +66,12 @@ export function memberTable(room, members, me, isWhole) {
 ${MORE(list, isWhole, 'members')}<p class="muted read">That somebody sent a new ballot is public. What it says is not.</p>`;
 }
 
-/** What to say about the person that is pointed at, or about the whole picture. */
-export function aboutPerson(room, members, key, me, status) {
+/** What to say about the person that is pointed at, or about the whole picture. `atVote`: it shows who was there at the vote. */
+export function aboutPerson(room, members, key, me, status, atVote) {
   if (!members) return `<p>${wallets(room.members)} in the room.</p>`;
   const inside = members.filter((m) => m.left === null), member = inside.find((m) => m.wallet === key);
   if (member) return `<p>${address(member.wallet, 'this wallet')}</p><p class="num"><b>${esc(tokens(member.units))} $${esc(room.token.symbol)}</b> <span class="muted">${esc(roleOf(room, member.wallet, me))}</span></p>`;
-  if (isOver(status) && room.fullTotal) return `<p><b>${wallets(room.fullMembers)} went to the vote with ${esc(tokens(room.fullTotal))} $${esc(room.token.symbol)}.</b> ${inside.length || 'None'} of them ${inside.length === 1 ? 'is' : 'are'} still inside.</p>`;
+  if (isOver(status) && room.fullTotal) return `<p><b>${wallets(room.fullMembers)} went to the vote with ${esc(tokens(room.fullTotal))} $${esc(room.token.symbol)}.</b> ${inside.length || 'None'} of them ${inside.length === 1 ? 'is' : 'are'} still inside.${atVote ? ' The picture shows them at the moment of the vote.' : ''}</p>`;
   if (!inside.length) return '<p>The room is empty.</p>';
   return `<p>Every person is a wallet, drawn as large as what it brought. ${inside.some((m) => m.wallet === me) ? 'Yellow is you. ' : ''}${inside.some((m) => isBot(m.wallet)) ? 'Square heads are our bots. ' : ''}Point at one to see who it is.</p>`;
 }
@@ -93,16 +95,19 @@ export const supply = (room, split) => `<h2>Where all the tokens are</h2>${suppl
 const QUIET = ['opened', 'joined', 'ballot', 'left', 'takenOut'];
 function sentence({ kind, at, wallet, units, data }, me, room) {
   const who = wallet === me ? 'You' : wallet && address(wallet, 'this wallet'), much = units && esc(tokens(units));
+  const why = kind === 'reopened' && BigInt(data.total) >= BigInt(room.full) ? 'The creator left' : 'Below full again';
   return {
     opened: 'The room was opened', joined: `${who} brought ${much} with a sealed ballot`, ballot: `${who} sent a new sealed ballot`,
-    full: 'The room is full. Last call', reopened: at < room.gatherEnd ? 'Below full again. The room gathers again' : 'Below full again, and the time to gather has ended. The room is over', counting: 'The ballots are closed and added up',
+    full: 'The room is full. Last call', reopened: at < room.gatherEnd ? `${why}. The room gathers again` : `${why}, and the time to gather has ended. The room is over`, counting: 'The ballots are closed and added up',
     answered: data?.locked ? 'The answer: yes. Everybody is locked' : 'The answer: no. Nobody is locked',
     left: `${who} left with ${much}`, takenOut: `${who} took out ${much}`,
   }[kind];
 }
 
 export function timeline(room, events, me, isWhole) {
-  const list = [...events].reverse(), shown = isWhole ? list : list.slice(0, FEW);
-  return `<h2>What happened</h2><ol class="events num">${shown.map((e) => `<li${QUIET.includes(e.kind) ? '' : ' class="main"'}><p>${sentence(e, me, room)}</p><p class="muted">${time(e.at)} ${txLink(e.tx, 'of this event')}</p></li>`).join('')}</ol>
+  const list = [...events].reverse(), isQuiet = (e) => QUIET.includes(e.kind), main = list.filter((e) => !isQuiet(e)).slice(0, FEW);
+  // Ten wallets that take their tokens out must not push the answer off the page.
+  const few = new Set([...main, ...list.filter(isQuiet).slice(0, FEW - main.length)]), shown = isWhole ? list : list.filter((e) => few.has(e));
+  return `<h2>What happened</h2><ol class="events num">${shown.map((e) => `<li${isQuiet(e) ? '' : ' class="main"'}><p>${sentence(e, me, room)}</p><p class="muted">${time(e.at)} ${txLink(e.tx, 'of this event')}</p></li>`).join('')}</ol>
 ${MORE(list, isWhole, 'events')}`;
 }

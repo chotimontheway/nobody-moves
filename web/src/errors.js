@@ -20,6 +20,9 @@ const TOO_LATE = {
   NotFull: 'The gathering has ended without filling the room.',
 };
 
+/** A token that refuses in plain text. viem calls every such error "Error". */
+const inPlainText = (said) => (/allowance/i.test(said) ? 'Your wallet allowed less than this deposit. Press Stop here, start again and allow the full amount.' : `The contract answered: ${said}.`);
+
 /** Why a contract refused, by the name of its error. Each is a whole sentence. */
 const REFUSALS = {
   WrongStatus: (status) => TOO_LATE[STATUS[status]] ?? 'This room is over.',
@@ -33,6 +36,7 @@ const REFUSALS = {
   SenderNotAllowedToUseHandle: 'This ballot was sealed for another wallet. Seal it again.',
   NoProof: 'The ballot was not sealed. Seal it again.',
   AlreadyCounting: 'The counting has already started.',
+  Error: inPlainText,
   KMSInvalidSigner: 'The signatures under this answer do not fit.',
 };
 

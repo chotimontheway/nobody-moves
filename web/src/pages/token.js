@@ -21,7 +21,7 @@ try {
     line('Address', address(token.address, 'the token', { token: true })), line('Creator', address(token.creator, 'the creator')), line('Supply', esc(tokens(token.supplyUnits))),
     ...[['Rooms opened', 'opened'], ['Went to the vote', 'filled'], ['Answered yes', 'locked'], ['Answered no', 'notEnough'], ['Lock kept to the end', 'kept']].map(([name, key]) => line(name, Number(record[key]))),
   ].join('')}</dl>${rooms.some((room) => isOurs(room.opener)) ? '<p class="muted">These numbers include rooms that we opened ourselves as a test.</p>' : ''}<div class="actions">${openHere}</div>`);
-  put($('#supply'), `<h2>Where all the tokens are</h2>${supplyBar(split, token, { inRoom: false })}`);
+  put($('#supply'), split ? `<h2>Where all the tokens are</h2>${supplyBar(split, token, { inRoom: false })}` : '');
   put($('#rooms'), `<h2>Rooms of ${symbol}</h2>${rooms.length ? `<ul class="rooms">${rooms.map((room) => roomRow(room, chainNow())).join('')}</ul>` : '<p>There was no room for this token yet.</p>'}`);
 } catch (error) {
   if (error.name !== 'ApiError') throw error;

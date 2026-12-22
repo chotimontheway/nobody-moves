@@ -5,8 +5,8 @@ import { mountPlan, sceneOf } from '../room-plan.js';
 import { isOurs } from '../../../shared/addresses.js';
 import { esc, short, words } from '../../../shared/format.js';
 import { isOver, nextChange, statusAt } from '../../../shared/status.js';
-import { atLength, terms, tokens } from '../words.js';
-import { aboutPerson, memberTable, secrecy, supply, timeline } from '../room/sections.js';
+import { atLength, onlyOursPlayed, terms, tokens } from '../words.js';
+import { aboutPerson, memberTable, secrecy, supply, timeline, wasCounted } from '../room/sections.js';
 import { guide } from '../room/guide.js';
 import { startFollow } from '../follow.js';
 
@@ -15,6 +15,7 @@ startPage();
 const id = /^\/r\/(\d{1,12})$/.exec(location.pathname)?.[1];
 let data = null; // the last answer: { room, members, events, split }. Without our server only `room`, the others are null
 let status = null, scene = null, plan = null, action = null, pointed = null, me;
+let atVote; // the room was over and empty when this page opened, so the picture shows who was there at the vote. Never decided again
 const whole = { members: false, events: false }; // which lists are shown in full
 
 // ---- drawing ----
@@ -24,7 +25,7 @@ function paint() {
   const { room, members, events, split } = data, symbol = `$${room.token.symbol}`;
   document.title = `${symbol}, room ${room.id}: Nobody Moves`;
   put($('#title'), `${esc(symbol)}, room ${esc(room.id)}`);
-  put($('#about'), `<a href="/t/${esc(room.token.address)}">${esc(room.token.name)}</a>. ${room.practice ? 'A practice room. ' : ''}${esc(terms(room))}.${room.openedAt ? ` Opened ${time(room.openedAt)}.` : ''}${!room.practice && members?.length && members.every((m) => isOurs(m.wallet)) ? ' <b>Every wallet in this room is ours. We filled it as a test.</b>' : ''}`);
+  put($('#about'), `<a href="/t/${esc(room.token.address)}">${esc(room.token.name)}</a>. ${room.practice ? 'A practice room. ' : ''}${esc(terms(room))}.${room.openedAt ? ` Opened ${time(room.openedAt)}.` : ''}${!room.practice && members?.length && members.every((m) => isOurs(m.wallet)) ? ' <b>Every wallet in this room is ours. We filled it as a test.</b>' : ''}${onlyOursPlayed(room, status) ? ' <b>Every wallet in this room was ours. We played it as a test.</b>' : ''}`);
   $('#main').classList.toggle('is-practice', room.practice);
 
   const { line, clock } = atLength(room, status, chainNow()), isNews = plan && $('#line').textContent !== line;
@@ -32,9 +33,12 @@ function paint() {
   if (isNews) announce(line);
   put($('#clock'), clock ? `<p class="clock-label">${clock.label}</p><p class="clock-time" id="clock-time"></p><p class="muted">${timeHere(clock.at)}</p>` : '');
 
-  scene = sceneOf(room, members, { status, me, label: (m) => `${m.wallet}, ${tokens(m.units)} ${symbol}${m.wallet === me ? ', you' : ''}` });
+  atVote ??= Boolean(members && isOver(status) && room.fullTotal && BigInt(room.total) === 0n);
+  const [drawn, people] = atVote ? [{ ...room, total: room.fullTotal }, members.filter((m) => wasCounted(room, m)).map((m) => ({ ...m, left: null }))] : [room, members];
+  scene = { ...sceneOf(drawn, people, { status, me, label: (m) => `${m.wallet}, ${tokens(m.units)} ${symbol}${m.wallet === me ? ', you' : ''}` }), atVote };
   if (status === 'LastCall') scene.sign.time = short(room.leaveUntil - chainNow());
   if (plan) plan.update(scene);
+  else if (atVote) plan = mountPlan($('#plan'), scene, { label: 'The room from above, with the people who were there at the vote. The table below says who they were.' });
   else plan = mountPlan($('#plan'), scene, { label: 'The room from above. The arrow keys go from person to person. The table below says the same.', onPoint: (key) => { pointed = key; paintPerson(); } });
   paintPerson();
 
@@ -48,7 +52,7 @@ function paint() {
   tick();
 }
 
-const paintPerson = () => put($('#who'), aboutPerson(data.room, data.members, pointed, me, status));
+const paintPerson = () => put($('#who'), aboutPerson(data.room, data.members, pointed, me, status, atVote));
 
 /** What goes with the clock. The clock of a locked room is in words, so that hardly anything on the page moves either. */
 function tick() {

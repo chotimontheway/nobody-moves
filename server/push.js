@@ -56,7 +56,9 @@ function noticeOf(row, turn, now) {
     };
     case 'Gathering': return turn?.kind !== 'reopened' ? null : {
       moment: `again ${turn.at}`, until: room.gatherEnd, title: `${Name} gathers again`,
-      body: `Somebody left during the last call, so it is not full any more. You can join or leave until ${utc(room.gatherEnd, now)}.`,
+      body: BigInt(row.total) >= BigInt(row.full)
+        ? 'The creator of the token left during the last call. The room waits for the creator, and nobody else can join. You can leave at any time until the creator is back, and for an hour after that.'
+        : `Somebody left during the last call, so it is not full any more. You can join or leave until ${utc(room.gatherEnd, now)}.`,
     };
     case 'Deciding': return room.window <= 2 * HOUR || decide - now > HOUR ? null : {
       moment: `last hour ${decide}`, until: decide, title: `Ballots close in ${words(decide - now)}`,

@@ -7,7 +7,7 @@ import { announce, bringIntoView, chainNow, focusOn, localTimes, put } from '../
 import { api } from '../ui/api.js';
 import { address, notice, timeHere } from '../ui/parts.js';
 import { FEE, faucetLink, gate, ready } from '../gate.js';
-import { explain } from '../errors.js';
+import { Problem, explain } from '../errors.js';
 import { Stopped, run, txStep } from '../run.js';
 import { onWallet, refreshBalance, wallet } from '../wallet.js';
 import { belowFull, canJoin, dates, tokens } from '../words.js';
@@ -48,6 +48,7 @@ export function mountAction(el, page) {
   let mine = null; // { units, balance, allowance } of this wallet, from the chain
   let form = null; // 'ballot' | 'more' | 'leave' | 'answer', opened by a button
   let busy = false, shown = '', turn = 0, problem = '';
+  let kit = null; // 'coming', or why it did not come
 
   async function read() {
     const { room } = page.get(), own = ++turn;
@@ -91,7 +92,8 @@ export function mountAction(el, page) {
     const { room, status } = page.get(), which = view();
     const need = { join: FEE.join, more: FEE.join, ballot: FEE.ballot, leave: FEE.out, out: FEE.out, answer: FEE.answer }[which];
     const before = !need ? '' : gate(need, which === 'answer' ? { title: 'Posting the answer needs a wallet.', text: 'It costs a small fee in test BNB.' } : { title: 'Joining needs a wallet.' });
-    const key = [which, status, wallet?.address, before, mine?.units, which === 'join' && mine && mine.balance < smallest(room), which === 'problem' && problem].join('|');
+    const isPoor = which === 'join' && mine && mine.balance < smallest(room);
+    const key = [which, status, wallet?.address, before, mine?.units, isPoor, which === 'problem' && problem, (before || isPoor) && kit].join('|');
     if (key !== shown) {
       const hadFocus = el.contains(document.activeElement);
       shown = key;
@@ -121,7 +123,7 @@ export function mountAction(el, page) {
       if (!wallet) return `<div class="stack">${before}${dateList(room)}</div>`;
       const { token, practice } = room, isPoor = mine.balance < smallest(room);
       if (practice && wallet.chainId === CHAIN_ID && (before || isPoor)) {
-        return notice({ title: 'You need the practice kit first.', text: 'Test tokens, and a little test BNB for the fees. It is free and has no value.', html: `<button type="button" class="btn" data-kit>Get the practice kit</button>${before ? faucetLink : ''}<p class="error" role="alert"></p>` });
+        return notice({ title: 'You need the practice kit first.', text: 'Test tokens, and a little test BNB for the fees. It is free and has no value.', html: `${kit === 'coming' ? '<button type="button" class="btn" disabled>Sending it to your wallet</button>' : '<button type="button" class="btn" data-kit>Get the practice kit</button>'}${before ? faucetLink : ''}<p class="error" role="alert">${kit === 'coming' ? '' : esc(kit ?? '')}</p>` });
       }
       if (before) return before;
       if (isPoor) {
@@ -258,20 +260,22 @@ ${status === 'Locked' ? `<p>You can take your tokens out from ${timeHere(unlockA
     ], 'The answer is posted.', ({ room: next }) => next.answer !== 0);
   }
 
-  async function getKit(button) {
-    button.disabled = true;
-    button.textContent = 'Sending it to your wallet';
+  async function getKit() {
+    kit = 'coming';
+    paint();
     try {
-      const { units } = await api.practiceKit(wallet.address);
-      for (let i = 0; i < 20 && mine.balance < BigInt(units); i++) { // the node may need a moment to see it
-        await new Promise((done) => setTimeout(done, 1000));
+      const { units } = await api.practiceKit(wallet.address); // 0 when only the gas was missing
+      for (let i = 0; ; i++) { // the node may need a moment to see it
         await Promise.all([read(), refreshBalance()]);
+        if (mine.balance >= BigInt(units) && (wallet.balance ?? 0n) >= FEE.join) break;
+        if (i === 20) throw new Problem('The kit is not in your wallet yet. Try again in a minute.');
+        await new Promise((done) => setTimeout(done, 1000));
       }
+      kit = null;
     } catch (error) {
-      button.disabled = false;
-      button.textContent = 'Get the practice kit';
-      button.parentElement.querySelector('.error').textContent = explain(error).text;
+      kit = explain(error).text;
     }
+    paint();
   }
 
   onWallet(() => { if (!mine || !wallet) read(); else paint(); });

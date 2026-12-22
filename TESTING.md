@@ -13,7 +13,7 @@ npm ci
 forge test          # the contract, with Zama's own test contracts, about 90 seconds
 ```
 
-Last run on 2026-12-19 (UTC): `npm test` 87 of 87, `forge test` 80 of 80.
+Last run: `npm test` on 2026-12-22 (UTC), 91 of 91. `forge test` on 2026-12-19, 80 of 80.
 
 ## What they cover
 

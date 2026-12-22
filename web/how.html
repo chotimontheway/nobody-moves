@@ -66,6 +66,7 @@
 <section aria-labelledby="check"><h2 id="check">Check it yourself</h2>
 <p class="read">The rules are in one contract on BNB Smart Chain Testnet. It has no owner, no fee, no pause and cannot be changed.</p>
 <p class="address-big"><!--address--> <span class="nowrap"><button type="button" class="link" data-copy="<!--rooms-->">Copy<span class="sr"> the address of the room contract</span></button> <a href="https://testnet.bscscan.com/address/<!--rooms-->" target="_blank" rel="noopener">BscScan</a> <a href="https://repo.sourcify.dev/97/<!--rooms-->" target="_blank" rel="noopener">Source code</a></span></p>
+<p class="read"><b>Never send tokens straight to this address.</b> Only joining a room counts, and nobody can send them back.</p>
 <p class="read">With <a href="https://getfoundry.sh" target="_blank" rel="noopener">Foundry</a> you can ask it directly. This asks about room 3, where we tested a lock with our own wallets, and about one of them.</p>
 <pre tabindex="0"><code>cast call <!--rooms--> "statusOf(uint256)(uint8)" 3 \
   --rpc-url https://bsc-testnet-rpc.publicnode.com

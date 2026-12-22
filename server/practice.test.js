@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PRACTICE } from '../shared/rules.js';
+import { GAME_GAS, PRACTICE } from '../shared/rules.js';
 import { createAnswers } from './answers.js';
 import { createIndexer } from './indexer.js';
 import { GAS, KIT_GAS, createPractice, noPractice } from './practice.js';
@@ -222,8 +222,43 @@ test('a failed kit can be asked for again, a wallet that refuses the gas cannot 
   const { pay } = s.host;
   s.host.pay = async () => { throw new Error('refused on chain'); };
   assert.equal((await s.practice.kit('a', PLAYER)).gasWei, '0');
+  for (let i = 0; i < 2; i++) await assert.rejects(s.practice.kit('a', PLAYER), /refused on chain/);
   s.host.pay = pay;
-  await assert.rejects(s.practice.kit('a', PLAYER), { status: 429 });
+  await assert.rejects(s.practice.kit('a', PLAYER), { status: 429, message: /Your network/ }, 'every try counts');
+});
+
+test('a wallet that has its tokens but no gas gets the gas alone, everybody else hears what to do', async (t) => {
+  const s = await running(t), { pay } = s.host, tokens = CAP * 10n ** 12n;
+  s.host.pay = async () => { throw new Error('the node is down'); };
+  assert.equal((await s.practice.kit('a', PLAYER)).gasWei, '0');
+  s.host.pay = pay;
+  const { units, gasWei, tx } = await s.practice.kit('a', PLAYER);
+  assert.deepEqual([units, gasWei, typeof tx], ['0', String(KIT_GAS), 'string']);
+  assert.deepEqual([s.chain.balances[PLAYER], s.chain.gas[PLAYER]], [tokens, KIT_GAS], 'no tokens twice');
+  assert.equal((await s.practice.state()).kitsLeft, 58, 'it counts as one more kit');
+
+  s.chain.gas[PLAYER] = GAME_GAS; // enough for one more game
+  await assert.rejects(s.practice.kit('a', PLAYER), { status: 429, message: /This wallet.*If nothing arrived, use a new practice wallet/ });
+  s.chain.gas[PLAYER] = GAME_GAS - 1n;
+  s.chain.balances[PLAYER] = tokens - 1n; // the rest is in a room
+  await assert.rejects(s.practice.kit('a', PLAYER), { status: 429, message: /This wallet/ });
+  s.chain.balances[PLAYER] = tokens;
+  assert.equal((await s.practice.kit('a', PLAYER)).units, '0');
+  s.chain.gas[PLAYER] = 0n;
+  await assert.rejects(s.practice.kit('a', PLAYER), { status: 429, message: /Your network/ });
+});
+
+test('asking again while the kit is on its way sends nothing twice', async (t) => {
+  const s = await running(t), { pay } = s.host;
+  let go;
+  s.host.pay = async (to, wei) => { await new Promise((done) => { go = done; }); return pay.call(s.host, to, wei); };
+  const first = s.practice.kit('a', PLAYER);
+  while (!go) await new Promise(setImmediate);
+  assert.equal(s.chain.balances[PLAYER], CAP * 10n ** 12n, 'the tokens are there, the gas is not');
+  await assert.rejects(s.practice.kit('a', PLAYER), { status: 429, message: /on its way/ });
+  go();
+  assert.equal((await first).gasWei, String(KIT_GAS));
+  assert.deepEqual([s.chain.gas[PLAYER], (await s.practice.state()).kitsLeft], [KIT_GAS, 59]);
 });
 
 test('a transaction of which nobody knows whether it was mined counts as given', async (t) => {

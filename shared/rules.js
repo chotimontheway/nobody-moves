@@ -14,6 +14,8 @@ export const CHOICES = {
 export const USUAL = { goalBps: 1000, gather: 3 * DAY, window: 12 * HOUR, lock: 7 * DAY, creatorSeat: false };
 export const PRACTICE = { goalBps: 1, gather: 1800, window: 90, lock: 300, creatorSeat: false };
 const SEAT_BPS = 100n;
+/** Wei for a whole practice: join, one new ballot, take out. The gas we measured at 0.1 gwei and a fifth more. */
+export const GAME_GAS = 110n * 10n ** 12n;
 
 /** The limits of a room that would be opened now. */
 export function limitsOf(supplyUnits, { goalBps, creatorSeat }) {

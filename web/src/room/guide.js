@@ -9,7 +9,7 @@ import { hasBots, tokens } from '../words.js';
 const STEPS = ['Come in', 'Last call', 'Window', 'Answer', 'Nobody moves', 'Take out'];
 const stepOf = (status) => ({ Gathering: 0, LastCall: 1, Deciding: 2, Counting: 3, Locked: 4 })[status] ?? 5;
 
-function text({ room, members }, status, isIn) {
+function text({ room, members }, status, isIn, me) {
   if (!hasBots(room)) {
     return isOurs(room.opener) ? 'This is a test run of ours, without a visitor. We set the ballots of all ten wallets ourselves.'
       : 'Somebody opened this practice room without our site, so our bots do not walk in.';
@@ -21,12 +21,12 @@ function text({ room, members }, status, isIn) {
       if (isIn) return bots < 9 ? `You are in. Our bots are still walking in, ${bots} of 9 so far.` : `The room still needs ${tokens(missing, { up: true })} tokens. Press Bring more, then Max.`;
       return bots < 9
         ? `Our bots are walking in, ${bots} of 9 so far, each with a sealed ballot drawn by lot. You can already bring yours.`
-        : 'Nine of our bots are in, each with a sealed ballot drawn by lot. The last place is yours: press Max, choose, and send.';
+        : 'Nine of our bots are in, each with a sealed ballot drawn by lot. One place is free. Whoever comes first takes it: press Max, choose, and send.';
     case 'LastCall': return 'The room is full. For 30 seconds everybody can still walk out, in a real room for one hour. Just wait.';
     case 'Deciding': return 'Nobody can leave now, but for 90 seconds ballots can change. Try it with the button below: the others only see that you sent a new one. In a real room this takes 1 to 24 hours.';
     case 'Counting': return 'The sealed ballots are added up without opening any. Then one question is opened: is it two thirds or more?';
     case 'Locked': return 'It was a yes. For five minutes nobody can move: not the bots, not you, not us. The contract would refuse it. In a real room this takes 1 to 7 days.';
-    case 'NotEnough': return 'The bots draw their ballots by lot, lock more often than no, and this time too few said lock. Nobody is locked. You know your own ballot, and still you cannot tell which of the bots said no.';
+    case 'NotEnough': return `The bots draw their ballots by lot, lock more often than no, and this time too few said lock. Nobody is locked. ${isIn || members?.some((m) => m.wallet === me) ? 'You know your own ballot, and still you cannot tell which of the bots said no.' : 'The answer does not tell which wallets said no.'}`;
     case 'Unlocked': return `The five minutes are over. The bots take their tokens out${isIn ? ', and you can too' : ''}. That was the whole thing.`;
     default: return 'This practice room is over. Take your tokens out if you have some here, and start a new one.';
   }
@@ -46,7 +46,7 @@ export function guide(el, data, status, me, units, rest) {
   const isIn = units === null || units === undefined ? Boolean(data.members?.some((m) => m.wallet === me && m.left === null)) : units > 0n;
   put(el, `<p class="guide-now"><b>${now + 1} of 6: ${STEPS[now]}</b><span class="num"></span></p>
 <ol>${STEPS.map((name, i) => `<li${i === now ? ' aria-current="step"' : i < now && !(i === 4 && status !== 'Unlocked') ? ' class="done"' : ''}>${name}</li>`).join('')}</ol>
-<div class="guide-say"><p>${text(data, status, isIn)}</p>${isOver(status) && !isIn ? real(data.room) : ''}</div>`);
+<div class="guide-say"><p>${text(data, status, isIn, me)}</p>${isOver(status) && !isIn ? real(data.room) : ''}</div>`);
   const clock = el.querySelector('.guide-now span'), left = status === 'Gathering' ? '' : rest;
   if (clock.textContent !== left) clock.textContent = left;
   el.classList.toggle('is-over', isOver(status));

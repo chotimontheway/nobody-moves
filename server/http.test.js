@@ -132,6 +132,18 @@ test('a room has filled when its last call is over', async () => {
   assert.equal((await ask(`/v1/rooms/${id}`)).body.room.fullMembers, 10);
 });
 
+test('fifty empty rooms do not push a used one off the page of its token', async () => {
+  const chain = fakeChain(), store = emptyStore(), indexer = createIndexer({ client: chain.client, store });
+  chain.join(chain.open(), who(1));
+  chain.takeOut(1, who(1)); // used, also when nobody is in it now
+  for (let i = 0; i < 60; i++) chain.open();
+  chain.wait(1);
+  await indexer.round();
+  const { rooms, record } = createAnswers(store).tokenRooms(TOKEN);
+  assert.deepEqual(rooms.map(({ id }) => id), [...Array.from({ length: 49 }, (_, i) => 61 - i), 1]);
+  assert.equal(record.opened, 61);
+});
+
 test('bad addresses and bad input are refused in plain words', async () => {
   got.length = 0;
   const cases = [

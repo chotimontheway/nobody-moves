@@ -43,7 +43,7 @@ sequenceDiagram
 | Status | Join | Change the ballot | Take tokens out |
 | --- | --- | --- | --- |
 | Gathering, 1 to 7 days | Yes | Yes | Yes |
-| Last call, 1 hour | No | Yes | Yes. Below full, the room gathers again, or it is over if the time to gather has ended |
+| Last call, 1 hour | No | Yes | Yes. Below full, or when the creator leaves a room with a seat for the creator, the room gathers again, or it is over if the time to gather has ended |
 | Window, 1 to 24 hours | No | Yes | No |
 | Counting, usually less than a minute | No | No | No |
 | Locked, 1 to 7 days from the end of the window | No | No | No |
@@ -143,7 +143,7 @@ forge test          # the contract
 | --- | --- |
 | `node scripts/01-deploy.mjs` | Fills up the tokens and the gas of our small wallets. With `--fresh` it first deploys a new `Rooms`. |
 | `node scripts/trial/practice.mjs 7` | Ten wallets play a practice room on the testnet, seven say lock. With `6` it is one short, with `7 recast` one of them changes its ballot in the window. |
-| `node scripts/trial/seat.mjs` | Ten wallets and the creator fill a real room with a creator's seat. |
+| `node scripts/trial/seat.mjs --dry` | Shows what ten of our wallets and the creator have for a real room with a creator's seat. Without `--dry` they open one and fill it. `--days 7` sets the lock, `--room 16` goes on with a room after a stop. We set the ballots so that the answer is a yes: nine say lock and two say no. |
 | `node scripts/trial/out.mjs 3` | Takes our wallets' tokens out of room 3. |
 | `node scripts/refresh-fhe-key.mjs` | Copies Zama's public key to our site, after checking it against Zama's contract. Only needed when Zama changes the key. |
 

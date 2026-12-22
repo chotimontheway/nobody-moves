@@ -14,6 +14,7 @@ What a locked room does not prove, what can go wrong, and what is missing before
 - **You can be outvoted.** When ballots for two thirds of the tokens say lock, everybody is locked, also those who said no. You can leave until one hour after the room is full. After that only the vote decides.
 - **A full room closes fast.** After it fills, one hour is left to go. Turn on notices, or look again.
 - **A leaver can hold a room up.** Somebody can fill a room and leave in the last hour, again and again. The room then gathers again, or it is over if the time to gather has ended. Nobody loses tokens, only time.
+- **Never send tokens straight to the contract.** Only joining a room counts. Tokens sent to the address by hand belong to no room, and nobody can send them back.
 - **No profit is paid.** There is no reward, no interest and no fee.
 
 ## Who has power
