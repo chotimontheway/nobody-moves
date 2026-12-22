@@ -45,7 +45,7 @@ These transactions ran on 2026-12-19 (UTC) against the contract in the [README](
 | All tokens are there, but the room only starts when the creator sits down | 462,147 | [0x9b6f1fe2b908e081a14d5bf78fbebfd05417a382ae59a395a7693000e8bea6b7](https://testnet.bscscan.com/tx/0x9b6f1fe2b908e081a14d5bf78fbebfd05417a382ae59a395a7693000e8bea6b7) |
 | That room's answer, a signed yes. It came late, see below | 384,403 | [0x4851507aec2f085ae22ced4869f49d81e880bbeba0776f1e330e0e4e4eba5ae6](https://testnet.bscscan.com/tx/0x4851507aec2f085ae22ced4869f49d81e880bbeba0776f1e330e0e4e4eba5ae6) |
 
-The last room is room 3. Its ballots closed at 09:10 UTC while our server was not running, and nobody else asked for the answer. The server started again at 11:50 and posted it within half a minute. The lock still ends at 09:10 UTC on the next day, because a late answer does not move it.
+The last room is room 3. Its ballots closed at 09:10 UTC while our server was not running, and nobody else asked for the answer. The server started again at 11:50 and posted it within half a minute. The lock still ended at 09:10 UTC on the next day, because a late answer does not move it. On 2026-12-22 all eleven wallets took everything out, the [creator last](https://testnet.bscscan.com/tx/0x5d2af78c3eb9d79bc40806618268c37ba6a5ff912bbe3c3933ef3fab750330bc), and the room is empty.
 
 What an explorer cannot show, [practice.mjs](scripts/trial/practice.mjs) checks: a ballot without Zama's proof and somebody else's ballot are refused, a flipped answer is refused, Zama refuses to decrypt a ballot or the tally for anybody, and nobody gets out while the room is locked. It sends transactions and needs keys in `.env`.
 
